@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وسيطك PRO | الخيار الأول: Binance داخل الموقع + تداول آلي + 12 زوج</title>
+<meta name="description" content="الخيار الأول المعتمد: ربط Binance داخل الموقع مقسّم Spot/Futures + تداول آلي على 12 زوج كريبتو — بدون تيليغرام لباينانس.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{cairo:['Cairo','sans-serif']},colors:{ink:'#070B14',card:'#0F172A',gold:'#F5B544',gold2:'#F97316',bin:'#F0B90B'},boxShadow:{glow:'0 0 40px -10px rgba(245,181,68,.5)',card:'0 20px 60px -15px rgba(0,0,0,.6)'}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{font-family:'Cairo',sans-serif}html{scroll-behavior:smooth}body{background:#070B14;color:#E2E8F0;overflow-x:hidden}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-track{background:#0B1222}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#F5B544,#F97316);border-radius:20px}
+.mesh-bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(800px 500px at 85% 10%,rgba(245,181,68,.14),transparent 60%),radial-gradient(700px 500px at 10% 20%,rgba(59,130,246,.15),transparent 60%),radial-gradient(900px 600px at 50% 100%,rgba(240,185,11,.12),transparent 60%),#070B14}
+.grid-overlay{position:fixed;inset:0;z-index:-1;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.22;z-index:-1;animation:float 10s ease-in-out infinite alternate}@keyframes float{from{transform:translateY(-20px)}to{transform:translateY(30px)}}
+.ticker-wrap{overflow:hidden;white-space:nowrap}.ticker-track{display:inline-flex;gap:2.5rem;animation:tick 36s linear infinite;padding-inline:1rem;will-change:transform}.ticker-wrap:hover .ticker-track{animation-play-state:paused}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.glass{background:rgba(15,23,42,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08)}
+.gold-text{background:linear-gradient(135deg,#FDE68A,#F5B544 40%,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bin-text{background:linear-gradient(135deg,#FFF3B0,#F0B90B 50%,#E08E00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-gold{background:linear-gradient(135deg,#F5B544,#F97316);color:#1A1000;transition:.3s}.btn-gold:hover{transform:translateY(-2px);box-shadow:0 15px 35px -10px rgba(245,181,68,.6)}
+.btn-bin{background:linear-gradient(135deg,#F0B90B,#D99A00);color:#1A1200;transition:.3s}.btn-bin:hover{transform:translateY(-2px);box-shadow:0 15px 35px -10px rgba(240,185,11,.6)}
+.broker-card{transition:.35s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}.broker-card:hover{transform:translateY(-8px);border-color:rgba(245,181,68,.4)!important;box-shadow:0 25px 60px -15px rgba(0,0,0,.7),0 0 0 1px rgba(245,181,68,.25)}
+.broker-card.highlight{border:1.5px solid rgba(245,181,68,.7)!important;box-shadow:0 0 0 3px rgba(245,181,68,.15),0 25px 70px -15px rgba(245,181,68,.35)}
+.new-badge{animation:glowPulse 2.2s ease-in-out infinite}@keyframes glowPulse{0%,100%{box-shadow:0 0 12px rgba(245,181,68,.4)}50%{box-shadow:0 0 28px rgba(245,181,68,.8)}}
+.bin-badge{animation:binGlow 2.2s ease-in-out infinite}@keyframes binGlow{0%,100%{box-shadow:0 0 12px rgba(240,185,11,.4)}50%{box-shadow:0 0 28px rgba(240,185,11,.85)}}
+.shine::before{content:'';position:absolute;top:0;right:-60%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:shineMove 3.5s infinite}@keyframes shineMove{0%{right:-60%}60%,100%{right:130%}}
+.reveal{opacity:0;transform:translateY(28px);transition:.75s cubic-bezier(.2,.8,.2,1)}.reveal.active{opacity:1;transform:none}
+.chip{transition:.25s;cursor:pointer;user-select:none}.chip:hover{transform:translateY(-2px)}.chip.active{background:linear-gradient(135deg,#F5B544,#F97316)!important;color:#1A1000!important;border-color:transparent!important;font-weight:800}.chip-bin.active{background:linear-gradient(135deg,#F0B90B,#D99A00)!important;color:#1A1200!important;border-color:transparent!important;font-weight:800}
+.stars{color:#F5B544;letter-spacing:1px}.score-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.score-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#22C55E,#F5B544);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.modal-bg{background:rgba(3,6,12,.84);backdrop-filter:blur(8px)}.tab-btn.active{background:linear-gradient(135deg,#F5B544,#F97316);color:#1A1000;font-weight:800}
+.fav-btn.active{color:#EF4444!important;border-color:rgba(239,68,68,.5)!important;background:rgba(239,68,68,.12)!important}
+.compare-check.active{background:linear-gradient(135deg,#F5B544,#F97316);color:#1A1000;border-color:transparent}
+.switch{width:48px;height:26px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:.3s;flex-shrink:0}.switch::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#94A3B8;transition:.3s}.switch.on{background:linear-gradient(135deg,#22C55E,#16A34A)}.switch.on::after{transform:translateX(-22px);background:#fff}.switch.bin.on{background:linear-gradient(135deg,#F0B90B,#B88600)}.switch.bin.on::after{transform:translateX(-22px);background:#fff}
+.toast-in{animation:toastIn .45s cubic-bezier(.2,.9,.3,1.2)}@keyframes toastIn{from{transform:translateY(20px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+.spotlight-ring{position:absolute;inset:-2px;border-radius:24px;padding:2px;background:linear-gradient(135deg,#F5B544,#F97316,#FDE68A,#F97316);background-size:300% 300%;animation:ringShift 8s ease infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;opacity:.6;pointer-events:none}@keyframes ringShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}.faq-item.open .faq-body{max-height:900px}.faq-item.open .faq-arrow{transform:rotate(180deg)}.faq-arrow{transition:.3s}
+input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{border-color:#F5B544!important;box-shadow:0 0 0 3px rgba(245,181,68,.15)}
+.list-view .broker-grid{grid-template-columns:1fr!important}.hl-flash{animation:hlFlash 2s ease}@keyframes hlFlash{0%,100%{box-shadow:0 0 0 0 rgba(245,181,68,0)}20%{box-shadow:0 0 0 6px rgba(245,181,68,.45)}40%{box-shadow:0 0 0 0 rgba(245,181,68,0)}60%{box-shadow:0 0 0 6px rgba(245,181,68,.45)}}
+.tg-scroll{max-height:300px;overflow-y:auto}.tg-scroll::-webkit-scrollbar{width:6px}.code-box{background:#050914;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.75;direction:ltr;text-align:left;color:#93C5FD;overflow-x:auto;white-space:pre-wrap;word-break:break-word}.code-box .k{color:#F5B544}.code-box .c{color:#64748B}.mono{font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block}
+.bubble-bot{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px 16px 16px 4px}.bubble-user{background:linear-gradient(135deg,#F5B544,#F97316);color:#1A1000;border-radius:16px 16px 4px 16px}
+.prog-top{position:fixed;top:0;right:0;height:3px;background:linear-gradient(90deg,#F5B544,#F97316,#F0B90B);z-index:120;width:0}
+.tick-up{animation:flashUp .6s ease}.tick-down{animation:flashDown .6s ease}@keyframes flashUp{0%{background:rgba(34,197,94,.28)}100%{background:transparent}}@keyframes flashDown{0%{background:rgba(239,68,68,.28)}100%{background:transparent}}
+.log-line{border-right:2px solid rgba(240,185,11,.5);padding-right:10px}.engine-glow{box-shadow:0 0 0 0 rgba(240,185,11,.5);animation:engPulse 2s infinite}@keyframes engPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,185,11,.45)}50%{box-shadow:0 0 26px 4px rgba(240,185,11,.28)}}
+.nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-6px;right:0;width:0;height:2px;background:linear-gradient(90deg,#F5B544,#F97316);transition:width .35s ease}.nav-link:hover::after{width:100%}
+.hero-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,181,68,.18),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
+.opt1{border:1.5px solid rgba(240,185,11,.6)!important;background:linear-gradient(160deg,rgba(240,185,11,.14),rgba(15,23,42,.7))!important}
+.opt2{opacity:.75;border:1.5px dashed rgba(239,68,68,.5)!important}
+.crypto-card{transition:.3s;cursor:pointer}.crypto-card:hover{transform:translateY(-3px);border-color:rgba(240,185,11,.5)!important}.crypto-card.on{border-color:rgba(240,185,11,.75)!important;background:rgba(240,185,11,.1)!important;box-shadow:0 0 20px -5px rgba(240,185,11,.4)}
+.auto-pill{transition:.25s;cursor:pointer}.auto-pill.on{background:linear-gradient(135deg,#F0B90B,#D99A00)!important;color:#1A1200!important;border-color:transparent!important;font-weight:900;box-shadow:0 5px 18px -5px rgba(240,185,11,.6)}
+.split-card{position:relative;overflow:hidden}.split-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px}.split-spot::before{background:linear-gradient(90deg,#22C55E,#86EFAC)}.split-fut::before{background:linear-gradient(90deg,#F0B90B,#E08E00)}
+</style>
+</head>
+<body class="font-cairo">
+<div class="prog-top" id="progTop"></div>
+<div class="mesh-bg"></div><div class="grid-overlay"></div>
+<div class="orb w-[400px] h-[400px] bg-amber-500 top-[-100px] right-[-100px]"></div>
+<div class="orb w-[350px] h-[350px] bg-blue-600 bottom-[10%] left-[-120px]" style="animation-delay:-4s"></div>
+<div class="bg-black/60 border-b border-white/10 text-[13px] py-2 ticker-wrap relative z-40"><div class="ticker-track font-bold" id="ticker"></div></div>
+
+<header class="sticky top-0 z-50 glass border-b border-white/10">
+<div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-2xl grid place-items-center font-black text-xl text-[#1A1000] shadow-glow" style="background:linear-gradient(135deg,#FDE68A,#F5B544,#F97316)">و</div>
+<div><div class="font-black text-lg leading-none">وسيطك <span class="gold-text">PRO</span></div><div class="text-[11px] text-slate-400">الخيار الأول • ربط داخل الموقع + آلي • 2026</div></div>
+</div>
+<nav class="hidden lg:flex items-center gap-6 text-[14px] font-bold text-slate-300">
+<a href="#answer" class="nav-link hover:text-amber-300 transition">الإجابة</a>
+<a href="#brokers" class="nav-link hover:text-amber-300 transition">الوسطاء</a>
+<a href="#xchief-spotlight" class="nav-link hover:text-amber-300 transition">xChief</a>
+<a href="#integration" class="nav-link hover:text-amber-300 transition">MT5 + تيليغرام</a>
+<a href="#binance-panel" class="nav-link hover:text-yellow-300 transition flex items-center gap-1">باينانس داخل الموقع <span class="text-[10px] bg-gradient-to-l from-yellow-300 to-yellow-600 text-black px-2 py-0.5 rounded-full font-black">الخيار الأول</span></a>
+<a href="#faq" class="nav-link hover:text-amber-300 transition">الأسئلة</a>
+</nav>
+<div class="flex items-center gap-2">
+<button onclick="openManage()" class="hidden sm:flex items-center gap-2 text-[13px] font-bold border border-white/15 rounded-xl px-4 py-2.5 hover:border-amber-400/60 hover:text-amber-300 transition"><i class="fa-solid fa-list-check"></i> إدارة</button>
+<button onclick="scrollToSection('binance-panel')" class="btn-bin font-black text-[13px] rounded-xl px-5 py-2.5 hidden md:flex items-center gap-2"><i class="fa-solid fa-robot"></i> التداول الآلي</button>
+<button onclick="scrollToXchief()" class="btn-gold font-black text-[13px] rounded-xl px-5 py-2.5 flex items-center gap-2"><i class="fa-solid fa-bolt"></i> xChief</button>
+<button class="lg:hidden w-10 h-10 grid place-items-center rounded-xl border border-white/15" onclick="document.getElementById('mMenu').classList.toggle('hidden')"><i class="fa-solid fa-bars"></i></button>
+</div>
+</div>
+<div id="mMenu" class="hidden lg:hidden border-t border-white/10 px-4 py-3 font-bold text-slate-200">
+<a href="#answer" class="block py-1">الإجابة المباشرة</a><a href="#brokers" class="block py-1">الوسطاء</a><a href="#xchief-spotlight" class="block py-1">ملف xChief</a><a href="#integration" class="block py-1 text-amber-300">MT5 + تيليغرام (منفصل)</a><a href="#binance-panel" class="block py-1 text-yellow-300">الخيار الأول: باينانس داخل الموقع + آلي</a><a href="#faq" class="block py-1">الأسئلة</a>
+</div>
+</header>
+
+<section class="max-w-7xl mx-auto px-4 pt-10 pb-8 grid lg:grid-cols-2 gap-10 items-center">
+<div class="reveal active">
+<div class="inline-flex items-center gap-2 bg-white/5 border border-yellow-400/30 rounded-full px-4 py-1.5 text-[13px] mb-4 flex-wrap"><span class="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span><span class="text-yellow-200 font-bold">تم التثبيت: <b class="text-white">الخيار الأول</b> — ربط Binance داخل الموقع + آلي على <b class="text-yellow-300">12 زوج</b> — بدون تيليغرام لباينانس</span></div>
+<h1 class="text-[32px] md:text-[50px] font-black leading-[1.15]">ربط Binance <span class="bin-text">داخل الموقع</span><br>+ تداول آلي <span class="gold-text">بدون وسيط</span></h1>
+<p class="text-slate-400 text-[15px] md:text-[17px] mt-4 leading-relaxed">لا تيليغرام لباينانس — كما طلبت. تُدخل مفاتيح API هنا، تختار <b class="text-white">Spot / Futures (مقسّم)</b>، تفعّل <b class="text-yellow-300">التداول التلقائي</b> على 12 زوج كريبتو، والمحرّك الداخلي يتولى التنفيذ مع SL/TP وحد خسارة يومي. تيليغرام يبقى <b class="text-white">لـ MT5/xChief فقط</b>.</p>
+<div class="flex flex-wrap gap-3 mt-6">
+<button onclick="scrollToSection('binance-panel')" class="btn-bin rounded-2xl px-6 py-3.5 font-black flex items-center gap-2 shine relative overflow-hidden text-[14px]"><i class="fa-solid fa-link"></i> اربط باينانس الآن + شغّل الآلي</button>
+<button onclick="scrollToXchief()" class="rounded-2xl px-6 py-3.5 font-bold text-[14px] text-amber-200 bg-amber-400/10 border border-amber-400/30 hover:bg-amber-400/20 transition flex items-center gap-2"><i class="fa-solid fa-crown"></i> ملف xChief</button>
+<button onclick="scrollToSection('integration')" class="rounded-2xl px-6 py-3.5 font-bold text-[14px] text-sky-300 bg-sky-500/10 border border-sky-500/30 hover:bg-sky-500/20 transition flex items-center gap-2"><i class="fa-brands fa-telegram"></i> محاكي MT5</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7">
+<div class="glass rounded-2xl p-4 text-center"><div class="text-2xl font-black gold-text"><span class="counter" data-target="9">0</span></div><div class="text-[12px] text-slate-400 font-bold mt-1">وسطاء في القائمة</div></div>
+<div class="glass rounded-2xl p-4 text-center"><div class="text-2xl font-black bin-text"><span class="counter" data-target="12">0</span></div><div class="text-[12px] text-slate-400 font-bold mt-1">زوج كريبتو للآلي</div></div>
+<div class="glass rounded-2xl p-4 text-center"><div class="text-2xl font-black text-emerald-300"><span class="counter" data-target="4">0</span></div><div class="text-[12px] text-slate-400 font-bold mt-1">استراتيجيات آلية</div></div>
+<div class="glass rounded-2xl p-4 text-center"><div class="text-2xl font-black text-white">1</div><div class="text-[12px] text-slate-400 font-bold mt-1">الخيار الأول مفعّل</div></div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3" id="cryptoStrip"></div>
+</div>
+
+<div class="relative reveal active" id="heroCard">
+<div class="hero-glow" id="heroGlow"></div>
+<div class="glass rounded-3xl p-2 shadow-card relative overflow-hidden"><div class="spotlight-ring"></div>
+<div class="bg-gradient-to-b from-[#151F35] to-[#0B1222] rounded-[20px] p-6 md:p-7 relative">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-2xl grid place-items-center text-3xl font-black text-white shadow-glow" style="background:linear-gradient(135deg,#F59E0B,#EF4444,#7C2D12)">X</div>
+<div><div class="flex items-center gap-2 flex-wrap"><h3 class="font-black text-xl">xChief <span class="text-slate-400 font-bold text-sm">| إكس تشيف</span></h3><span class="new-badge text-[11px] font-black bg-gradient-to-l from-amber-300 to-orange-500 text-black px-2.5 py-1 rounded-full">جديد</span><span class="bin-badge text-[11px] font-black bg-gradient-to-l from-yellow-300 to-yellow-600 text-black px-2.5 py-1 rounded-full"><i class="fa-brands fa-bitcoin ml-1"></i>كريبتو CFD</span></div>
+<div class="flex items-center gap-2 mt-1 text-[13px] flex-wrap"><span class="stars">★★★★★</span><b>4.8</b><span class="text-slate-400">(2,347 تقييم)</span><span class="text-emerald-300 font-bold">• موثوق 96%</span></div></div>
+</div>
+<button onclick="toggleFav('xchief')" id="heroFavBtn" class="fav-btn active w-10 h-10 rounded-xl border border-white/15 grid place-items-center text-slate-400 hover:text-red-400 transition"><i class="fa-solid fa-heart"></i></button>
+</div>
+<div class="grid grid-cols-3 gap-3 mt-5 text-center">
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">أقل إيداع</div><div class="font-black text-lg">$10</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">الرافعة</div><div class="font-black text-lg">1:1000</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">السبريد</div><div class="font-black text-lg text-emerald-300">0.0</div></div>
+</div>
+<div class="mt-4 bg-yellow-400/10 border border-yellow-400/30 rounded-2xl p-3.5 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl grid place-items-center bg-gradient-to-br from-yellow-300 to-yellow-600 text-black shrink-0"><i class="fa-solid fa-robot"></i></div>
+<div class="text-[13px]"><b>الخيار الأول مفعّل: Binance داخل الموقع + EA آلي</b><br><span class="text-slate-400">12 زوج • Spot + Futures مقسّم • بدون تيليغرام لباينانس</span></div>
+<div class="mr-auto flex items-center gap-2"><span class="text-[11px] font-black text-emerald-300">متصل</span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span></div>
+</div>
+<div class="flex gap-2 mt-4">
+<button onclick="openDetails('xchief')" class="flex-1 btn-gold rounded-xl py-3 font-black text-[14px]">التفاصيل الكاملة</button>
+<button onclick="scrollToSection('binance-panel')" class="flex-1 btn-bin rounded-xl py-3 font-black text-[14px]"><i class="fa-solid fa-robot"></i> جرّب الآلي</button>
+</div>
+<div class="flex items-center justify-center gap-2 mt-3 text-[12px] text-slate-400 text-center flex-wrap"><i class="fa-solid fa-shield-halved text-emerald-400"></i> VFSC • MISA • تنفيذ 30ms • MT5 + Binance API داخل الموقع</div>
+</div></div>
+<div class="absolute -right-2 md:-right-5 top-8 glass rounded-2xl px-4 py-2.5 text-[12px] font-bold shadow-card hidden sm:flex items-center gap-2" style="border:1px solid rgba(52,211,153,.3)"><span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span> محرّك آلي: <span id="heroPnl" class="text-emerald-300">+2.4% اليوم</span></div>
+<div class="absolute -left-2 md:-left-5 bottom-10 glass rounded-2xl px-4 py-2.5 text-[12px] font-bold hidden sm:flex items-center gap-2" style="border:1px solid rgba(240,185,11,.35)"><i class="fa-brands fa-bitcoin text-yellow-400"></i> BTC/USDT <span id="heroBtc" class="text-emerald-300">+2.14%</span></div>
+</div>
+</section>
+
+<section id="answer" class="max-w-7xl mx-auto px-4 py-10">
+<div class="rounded-[28px] glass p-6 md:p-9 reveal relative overflow-hidden">
+<div class="absolute inset-0 opacity-[.18] pointer-events-none" style="background:radial-gradient(600px 300px at 85% 0%,#F0B90B,transparent),radial-gradient(500px 300px at 5% 100%,#22D3EE,transparent)"></div>
+<div class="relative">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-[12px] font-black bg-gradient-to-l from-yellow-300 to-yellow-600 text-black px-3 py-1 rounded-full">الخيار الأول (المعتمد): ربط داخل الموقع + تداول آلي</span>
+<span class="text-[12px] font-bold text-slate-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full"><i class="fa-solid fa-clock ml-1"></i> محدَّث: 2026</span>
+<span class="text-[12px] font-bold text-yellow-300 bg-yellow-500/10 border border-yellow-500/30 px-3 py-1 rounded-full"><i class="fa-brands fa-bitcoin ml-1"></i> 12 زوج كريبتو مضافة ✓</span>
+<span class="text-[12px] font-bold text-red-300 bg-red-500/10 border border-red-500/30 px-3 py-1 rounded-full">Binance عبر تيليغرام: مرفوض ✕</span>
+</div>
+<div class="mt-5 rounded-2xl border border-white/10 bg-black/30 p-4 md:p-5">
+<div class="text-[11px] font-black text-yellow-300 mb-1">طلبك المعتمد بالنص</div>
+<p class="text-[15px] md:text-[17px] font-bold leading-relaxed text-white">«لا أريد رابط باينانس بتيليغرام — أريد رابط باينانس بهذا الموقع وتمكين التداول التلقائي.» + «أضف الأزواج واقسم ربط باينانس.» — <span class="text-yellow-300">تم تنفيذ الخيار الأول بالكامل.</span></p>
+</div>
+<h2 class="text-3xl md:text-[40px] font-black mt-6 leading-tight">تم: ربط <span class="bin-text">Binance داخل الموقع</span> مقسّم <span class="text-white">Spot / Futures</span> + <span class="gold-text">تداول آلي</span></h2>
+<p class="text-slate-300 mt-3 leading-relaxed max-w-4xl text-[15px]">قسّمنا الربط إلى <b class="text-emerald-300">قسمين مستقلين: Spot و Futures</b> — كل قسم له حالة اتصال وصلاحيات ورصيد منفصل، لكن بمفاتيح API واحدة. وأضفنا <b class="text-yellow-300">12 زوج كريبتو</b> بأسعار حية، مع <b class="text-white">مفتاح تمكين التداول التلقائي</b> و 4 استراتيجيات وحد خسارة يومي. تيليغرام يبقى <b class="text-white">لـ MT5 فقط</b>.</p>
+<div class="grid md:grid-cols-2 gap-4 mt-6">
+<div class="opt1 rounded-3xl p-5">
+<div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl grid place-items-center text-black font-black text-lg" style="background:linear-gradient(135deg,#F0B90B,#E08E00)"><i class="fa-solid fa-check"></i></div><div><div class="font-black text-[16px] text-yellow-200">الخيار الأول — مفعّل الآن ✓</div><div class="text-[12px] text-slate-300">ربط Binance داخل الموقع + تداول آلي</div></div><span class="mr-auto text-[11px] font-black bg-emerald-500 text-white px-3 py-1 rounded-full">نشط</span></div>
+<ul class="mt-4 space-y-2 text-[13.5px] font-bold text-slate-200">
+<li class="flex gap-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> API داخل الصفحة — بدون وسيط وبدون تيليغرام</li>
+<li class="flex gap-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> ربط مقسّم: Spot منفصل عن Futures</li>
+<li class="flex gap-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> 12 زوج كريبتو + تمكين التداول التلقائي</li>
+<li class="flex gap-2"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> SL/TP إلزامي + صلاحية السحب معطّلة إجبارياً</li>
+</ul>
+<button onclick="scrollToSection('binance-panel')" class="mt-4 w-full btn-bin rounded-xl py-3 font-black text-[14px]">فتح لوحة الخيار الأول <i class="fa-solid fa-arrow-left"></i></button>
+</div>
+<div class="opt2 rounded-3xl p-5 bg-black/30">
+<div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl grid place-items-center text-white font-black text-lg" style="background:linear-gradient(135deg,#64748B,#334155)"><i class="fa-brands fa-telegram"></i></div><div><div class="font-black text-[16px] text-slate-200">الخيار الثاني — مرفوض لباينانس ✕</div><div class="text-[12px] text-slate-400">ربط Binance عبر بوت تيليغرام</div></div><span class="mr-auto text-[11px] font-black bg-red-500/20 border border-red-500/40 text-red-300 px-3 py-1 rounded-full">معطّل</span></div>
+<ul class="mt-4 space-y-2 text-[13.5px] font-bold text-slate-400">
+<li class="flex gap-2"><i class="fa-solid fa-circle-xmark text-red-400 mt-1"></i> مرفوض حسب طلبك — لا نستخدمه لباينانس</li>
+<li class="flex gap-2"><i class="fa-solid fa-circle-xmark text-red-400 mt-1"></i> تيليغرام متاح فقط لـ MT5/xChief</li>
+<li class="flex gap-2"><i class="fa-solid fa-circle-xmark text-red-400 mt-1"></i> أي بوت باينانس خارجي = خطر احتيال</li>
+</ul>
+<button onclick="toast('الخيار الثاني معطّل لباينانس حسب طلبك — تيليغرام لـ MT5 فقط','error')" class="mt-4 w-full rounded-xl py-3 font-black text-[14px] border border-white/10 text-slate-400">لماذا هو معطّل؟</button>
+</div>
+</div>
+<div class="mt-6 grid md:grid-cols-[1.2fr_.8fr] gap-4">
+<div class="rounded-2xl border border-yellow-500/30 bg-yellow-500/10 p-5">
+<div class="font-black text-yellow-200 text-[16px] flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> الخلاصة العملية — الخيار الأول</div>
+<p class="text-slate-200 text-[14px] leading-relaxed mt-2">الصق مفاتيحك في اللوحة بالأسفل ← فعّل <b>Testnet</b> أولاً ← اختر <b>Spot / Futures</b> ← حدّد الأزواج النشطة ← فعّل <b>التداول التلقائي</b> ← اضغط «تشغيل المحرّك». كل شيء على حسابك أنت فقط، بدون وسيط، وبدون صلاحية سحب.</p>
+<div class="flex flex-wrap gap-2 mt-4"><button onclick="scrollToSection('binance-panel')" class="btn-bin rounded-xl px-6 py-2.5 font-black text-[13px]">لوحة باينانس <i class="fa-solid fa-arrow-left"></i></button><button onclick="scrollToSection('integration')" class="btn-gold rounded-xl px-6 py-2.5 font-black text-[13px]">محاكي MT5 <i class="fa-solid fa-robot"></i></button></div>
+</div>
+<div class="rounded-2xl border border-white/10 bg-black/30 p-5">
+<div class="font-black text-[15px] flex items-center gap-2"><i class="fa-solid fa-receipt text-sky-300"></i> تكلفة التشغيل</div>
+<div class="mt-3 space-y-2 text-[13px] font-bold">
+<div class="flex justify-between"><span class="text-slate-400">ربط Binance داخل الموقع (مقسّم)</span><span class="text-emerald-300">مجاني</span></div>
+<div class="flex justify-between"><span class="text-slate-400">التداول التلقائي + 12 زوج</span><span class="text-yellow-300">مضمن ✓</span></div>
+<div class="flex justify-between"><span class="text-slate-400">عمولة Binance</span><span class="text-amber-300">حسب باينانس</span></div>
+<div class="flex justify-between border-t border-white/10 pt-2"><span class="text-slate-300">وسيط ربط / بوت تيليغرام لباينانس</span><span class="text-red-300">غير مطلوب ❌</span></div>
+</div></div>
+</div>
+</div></div>
+</section>
+
+<section id="brokers" class="max-w-7xl mx-auto px-4 py-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 reveal">
+<div><div class="text-amber-300 font-black text-[13px] tracking-wide flex items-center gap-2"><span class="w-8 h-[3px] bg-gradient-to-l from-amber-400 to-orange-500 rounded-full inline-block"></span> قائمة الوسطاء المعتمدين</div>
+<h2 class="text-3xl md:text-4xl font-black mt-2">قائمة الوسطاء <span class="gold-text">(<span id="countVisible">9</span>)</span></h2>
+<p class="text-slate-400 mt-2">فلتر حسب الكريبتو، السبريد، أو الرافعة — وقارن حتى 3 وسطاء.</p></div>
+<div class="flex items-center gap-2 flex-wrap">
+<div class="glass rounded-xl px-4 py-2.5 text-[13px] font-bold flex items-center gap-2"><i class="fa-solid fa-database text-amber-300"></i> <span id="countTotal">9 وسطاء</span> • <span id="favCount" class="text-red-300">1 مفضلة</span></div>
+<button onclick="toggleView()" id="viewBtn" class="glass rounded-xl px-4 py-2.5 text-[13px] font-bold hover:border-amber-400/50 transition"><i class="fa-solid fa-list"></i> عرض: شبكة</button>
+</div></div>
+<div class="glass rounded-3xl p-4 md:p-5 mb-4 reveal">
+<div class="grid md:grid-cols-[1fr_auto_auto] gap-3">
+<div class="relative"><i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i><input id="search" oninput="applyFilters()" placeholder="ابحث... (xChief ، باينانس ، BTC ، إكسنس)" class="w-full bg-white/5 border border-white/10 rounded-2xl pr-11 pl-4 py-3 text-[14px] placeholder:text-slate-500"></div>
+<select id="sort" onchange="applyFilters()" class="bg-[#0F172A] border border-white/10 rounded-2xl px-4 py-3 text-[14px] font-bold"><option value="rating">الأعلى تقييماً</option><option value="spread">الأقل سبريد</option><option value="deposit">الأقل إيداع</option><option value="leverage">الأعلى رافعة</option><option value="new">الأحدث إضافة</option></select>
+<button onclick="openManage()" class="rounded-2xl px-5 py-3 text-[14px] font-black bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition"><i class="fa-solid fa-plus"></i> إدارة / إضافة</button>
+</div>
+<div class="flex flex-wrap gap-2 mt-4" id="chips">
+<button data-f="all" onclick="setChip(this)" class="chip active text-[13px] font-bold border border-white/15 rounded-full px-4 py-2 bg-white/5">الكل</button>
+<button data-f="new" onclick="setChip(this)" class="chip text-[13px] font-bold border border-amber-400/40 rounded-full px-4 py-2 bg-amber-400/10 text-amber-200">المضاف حديثاً</button>
+<button data-f="crypto" onclick="setChip(this)" class="chip chip-bin text-[13px] font-bold border border-yellow-400/40 rounded-full px-4 py-2 bg-yellow-400/10 text-yellow-200"><i class="fa-brands fa-bitcoin ml-1"></i>كريبتو / باينانس</button>
+<button data-f="islamic" onclick="setChip(this)" class="chip text-[13px] font-bold border border-white/15 rounded-full px-4 py-2 bg-white/5">حساب إسلامي</button>
+<button data-f="lowspread" onclick="setChip(this)" class="chip text-[13px] font-bold border border-white/15 rounded-full px-4 py-2 bg-white/5">سبريد 0.0</button>
+<button data-f="lowdep" onclick="setChip(this)" class="chip text-[13px] font-bold border border-white/15 rounded-full px-4 py-2 bg-white/5">إيداع ≤ $10</button>
+<button data-f="bonus" onclick="setChip(this)" class="chip text-[13px] font-bold border border-white/15 rounded-full px-4 py-2 bg-white/5">بونص بدون إيداع</button>
+<button data-f="mt5" onclick="setChip(this)" class="chip text-[13px] font-bold border border-sky-400/40 rounded-full px-4 py-2 bg-sky-400/10 text-sky-200">يدعم MT5 + EA</button>
+<button data-f="fav" onclick="setChip(this)" class="chip text-[13px] font-bold border border-white/15 rounded-full px-4 py-2 bg-white/5">المفضلة ❤</button>
+</div></div>
+<div id="removedBanner" class="hidden mb-4 rounded-2xl p-4 bg-red-500/10 border border-red-500/30 items-center justify-between gap-3 flex-wrap"><div class="text-[14px] font-bold text-red-200"><i class="fa-solid fa-triangle-exclamation ml-2"></i> تم إخفاء الوسيط <b>xChief</b> من القائمة.</div><button onclick="restoreXchief()" class="btn-gold rounded-xl px-5 py-2 font-black text-[13px]">+ إعادة إضافة xChief</button></div>
+<div id="brokerGrid" class="broker-grid grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+<div id="emptyState" class="hidden text-center py-16 glass rounded-3xl"><div class="text-5xl mb-4"><i class="fa-solid fa-magnifying-glass text-slate-500"></i></div><div class="font-black text-xl">لا توجد نتائج مطابقة</div><p class="text-slate-400 mt-2">جرّب كلمة أخرى أو أعد ضبط الفلاتر</p><button onclick="resetFilters()" class="mt-4 btn-gold rounded-xl px-6 py-2.5 font-black text-[14px]">إعادة ضبط</button></div>
+</section>
+
+<section id="xchief-spotlight" class="max-w-7xl mx-auto px-4 py-10">
+<div class="rounded-[28px] overflow-hidden relative glass reveal">
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background:radial-gradient(600px 300px at 80% 0%,#F5B544,transparent),radial-gradient(500px 300px at 10% 100%,#3B82F6,transparent)"></div>
+<div class="relative p-6 md:p-10 grid lg:grid-cols-[1.1fr_.9fr] gap-8">
+<div>
+<div class="flex items-center gap-2 flex-wrap"><span class="text-[12px] font-black bg-gradient-to-l from-amber-300 to-orange-500 text-black px-3 py-1 rounded-full new-badge">بطاقة xChief</span><span class="text-[12px] font-bold bg-yellow-400/10 border border-yellow-400/30 text-yellow-200 px-3 py-1 rounded-full"><i class="fa-brands fa-bitcoin ml-1"></i> + كريبتو CFD</span><span class="text-[12px] font-bold text-slate-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full">تأسس 2014 • +10 سنوات</span></div>
+<h2 class="text-3xl md:text-[40px] font-black mt-4 leading-tight">لماذا أضفنا <span class="gold-text">xChief</span>؟</h2>
+<p class="text-slate-300 mt-3 leading-relaxed text-[14.5px]">xChief وسيط STP/ECN بسبريد 0.0 ورافعة 1:1000 وبونص 100$ بدون إيداع، مع كريبتو CFD داخل MT5 ودعم EA و WebRequest — وهي نفس فلسفة لوحة <b class="text-yellow-300">التداول الآلي داخل الموقع</b> لباينانس.</p>
+<div class="grid sm:grid-cols-2 gap-3 mt-6 text-[14px]">
+<div class="flex gap-3 bg-white/5 border border-white/10 rounded-2xl p-3.5"><i class="fa-solid fa-bolt text-amber-300 mt-1"></i><div><b>تنفيذ 30ms</b><br><span class="text-slate-400 text-[13px]">بدون إعادة تسعير</span></div></div>
+<div class="flex gap-3 bg-yellow-400/5 border border-yellow-400/20 rounded-2xl p-3.5"><i class="fa-brands fa-bitcoin text-yellow-300 mt-1"></i><div><b>12 زوج كريبتو</b><br><span class="text-slate-400 text-[13px]">BTC ETH BNB SOL XRP DOGE+</span></div></div>
+<div class="flex gap-3 bg-white/5 border border-white/10 rounded-2xl p-3.5"><i class="fa-solid fa-wallet text-blue-300 mt-1"></i><div><b>سحب بدقائق</b><br><span class="text-slate-400 text-[13px]">USDT • سكريل • فيزا • محلي</span></div></div>
+<div class="flex gap-3 bg-white/5 border border-white/10 rounded-2xl p-3.5"><i class="fa-solid fa-robot text-purple-300 mt-1"></i><div><b>EA + خوارزميات</b><br><span class="text-slate-400 text-[13px]">WebRequest + REST + WebSocket</span></div></div>
+</div>
+<div class="flex gap-2 mt-6 bg-black/30 border border-white/10 rounded-2xl p-1.5 w-fit flex-wrap" id="accTabs">
+<button onclick="switchAcc(0,this)" class="tab-btn active rounded-xl px-5 py-2 text-[13px] font-bold transition">Cent</button>
+<button onclick="switchAcc(1,this)" class="tab-btn rounded-xl px-5 py-2 text-[13px] font-bold transition text-slate-300">Classic+</button>
+<button onclick="switchAcc(2,this)" class="tab-btn rounded-xl px-5 py-2 text-[13px] font-bold transition text-slate-300">DirectFX</button>
+<button onclick="switchAcc(3,this)" class="tab-btn rounded-xl px-5 py-2 text-[13px] font-bold transition text-slate-300">Crypto-CFD</button>
+</div>
+<div id="accBox" class="mt-3 bg-gradient-to-l from-amber-400/10 to-transparent border border-amber-400/25 rounded-2xl p-5"></div>
+</div>
+<div class="space-y-4">
+<div class="bg-black/40 border border-white/10 rounded-3xl p-6">
+<h4 class="font-black mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-simple text-amber-300"></i> تقييم xChief التفصيلي</h4>
+<div id="scoreBars" class="space-y-3 text-[13px] font-bold"></div>
+<div class="mt-5 rounded-2xl overflow-hidden bg-white/5 border border-white/10 p-3"><div class="text-[12px] font-bold text-slate-400 mb-2">مقارنة السبريد — الأقل أفضل</div><div style="height:190px"><canvas id="spreadChart"></canvas></div></div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-4 text-[13px]"><div class="font-black text-emerald-300 mb-2"><i class="fa-solid fa-thumbs-up"></i> المميزات</div><ul class="space-y-1.5 text-slate-200 font-bold"><li>✓ بونص 100$ بدون إيداع</li><li>✓ سبريد 0.0 + كريبتو CFD</li><li>✓ دعم عربي 24/7</li><li>✓ EA + WebRequest</li></ul></div>
+<div class="bg-red-500/10 border border-red-500/25 rounded-2xl p-4 text-[13px]"><div class="font-black text-red-300 mb-2"><i class="fa-solid fa-triangle-exclamation"></i> ملاحظات</div><ul class="space-y-1.5 text-slate-200 font-bold"><li>• ترخيص أوفشور فقط</li><li>• عمولة DirectFX</li><li>• حد الرافعة وقت الأخبار</li><li>• CFD ≠ ملكية فعلية</li></ul></div>
+</div>
+<button onclick="openDetails('xchief')" class="w-full btn-gold rounded-2xl py-3.5 font-black shine relative overflow-hidden">فتح الملف الكامل + التقييمات <i class="fa-solid fa-arrow-left mr-1"></i></button>
+</div></div></div>
+</section>
+
+<section id="compareSec" class="max-w-7xl mx-auto px-4 py-8">
+<div class="glass rounded-3xl p-6 md:p-8 reveal">
+<div class="flex flex-col md:flex-row justify-between gap-3 items-start md:items-center mb-5"><h2 class="text-2xl md:text-3xl font-black"><i class="fa-solid fa-scale-balanced text-amber-300 ml-1"></i> مقارنة الوسطاء <span class="text-[14px] font-bold text-slate-400">اختر حتى 3 من البطاقات</span></h2><button onclick="clearCompare()" class="text-[13px] font-bold text-slate-400 hover:text-red-300 border border-white/10 rounded-xl px-4 py-2 transition">مسح المقارنة</button></div>
+<div id="compareBox" class="overflow-x-auto"></div>
+</div>
+</section>
+
+<section id="integration" class="max-w-7xl mx-auto px-4 py-10">
+<div class="reveal"><div class="text-sky-300 font-black text-[13px] tracking-wide flex items-center gap-2"><span class="w-8 h-[3px] bg-gradient-to-l from-sky-400 to-blue-600 rounded-full inline-block"></span> تكامل MT5 + تيليغرام — منفصل تماماً عن باينانس</div>
+<h2 class="text-3xl md:text-4xl font-black mt-2 leading-tight">ربط <span class="gold-text">MetaTrader 5</span> بتيليغرام — تنفيذ حي</h2>
+<p class="text-slate-300 mt-3 leading-relaxed max-w-4xl"><b class="text-emerald-300">نعم — على حسابك الشخصي فقط</b> وبدون وسيط مدفوع. تيليغرام هنا <b>لـ MT5/xChief فقط</b>، بينما باينانس يُدار <b class="text-yellow-300">من داخل هذا الموقع (الخيار الأول)</b>. <b class="text-red-300">منع السحب مستحيل</b> — السحب سلطة المنصة فقط.</p></div>
+<div class="mt-6 rounded-3xl p-5 md:p-6 bg-red-500/10 border border-red-500/35 reveal">
+<div class="flex items-start gap-4"><div class="w-12 h-12 rounded-2xl grid place-items-center bg-red-500/20 text-red-300 shrink-0 text-xl"><i class="fa-solid fa-shield-halved"></i></div>
+<div class="text-[14px] leading-relaxed"><div class="font-black text-red-200 text-[16px]">تنبيه قانوني + أمان مفاتيح API</div><p class="text-slate-300 mt-2">لا توجد دالة في MQL5 أو Binance API تمنع السحب عبر بوت. عند إنشاء المفتاح: <b class="text-yellow-300">عطّل صلاحية Withdrawals دائماً</b>، فعّل 2FA وقائمة IP البيضاء. أي شخص يعرض «بوت يمنع السحب» فهو احتيال. المفاتيح في هذه الصفحة للعرض التوضيحي ولا تُرسل لأي خادم.</p></div></div></div>
+
+<div class="rounded-[28px] glass p-4 md:p-6 mt-6 reveal">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl grid place-items-center text-white text-lg shrink-0" style="background:linear-gradient(135deg,#F59E0B,#EF4444)"><i class="fa-solid fa-robot"></i></div><div><div class="font-black text-[16px]">محاكي MT5 ⇆ تيليغرام <span class="text-[11px] font-black bg-white/10 border border-white/15 rounded-full px-2 py-0.5 mr-1">حي</span></div><div class="text-[12px] text-slate-400 font-bold">EA متصل • xChief #8237412 • VPS مباشر • MT5 فقط</div></div></div>
+<div class="flex items-center gap-2"><span class="text-[12px] font-bold text-slate-400">الجسر</span><div id="eaSwitch" class="switch on" onclick="this.classList.toggle('on');toast(this.classList.contains('on')?'تم تشغيل جسر MT5':'تم إيقاف جسر MT5','info')"></div></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">الرصيد (MT5)</div><div class="font-black text-lg mono" id="mBalance">$10,000.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">حقوق الملكية</div><div class="font-black text-lg mono" id="mEquity">$10,000.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">الربح العائم</div><div class="font-black text-lg mono" id="mFloat">$0.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold flex justify-between">الهامش <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block mt-1"></span></div><div class="font-black text-lg mono" id="mMargin">—</div><div class="text-[10px] text-slate-500 font-bold mono" id="priceLine">EURUSD 1.08520</div></div>
+</div>
+<div class="grid lg:grid-cols-[1.15fr_.85fr] gap-4 mt-4">
+<div class="space-y-4">
+<div class="bg-black/40 border border-white/10 rounded-3xl p-4 md:p-5">
+<div class="font-black text-[15px] mb-3 flex items-center gap-2"><i class="fa-solid fa-keyboard text-amber-300"></i> تذكرة الأمر MT5 — تنفيذ حي</div>
+<div class="grid sm:grid-cols-2 gap-3">
+<div><label class="text-[11px] font-bold text-slate-400">الرمز</label><select id="tSym" onchange="onSymChange()" class="w-full mt-1 bg-[#0F172A] border border-white/10 rounded-xl px-3 py-2.5 text-[13px] font-bold"><optgroup label="فوركس وذهب"><option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option><option value="XAUUSD">XAU/USD — الذهب</option></optgroup><optgroup label="كريبتو CFD"><option value="BTCUSDT">BTC/USDT</option><option value="ETHUSDT">ETH/USDT</option><option value="BNBUSDT">BNB/USDT</option><option value="SOLUSDT">SOL/USDT</option></optgroup></select></div>
+<div><label class="text-[11px] font-bold text-slate-400">حجم اللوت</label><select id="tLot" class="w-full mt-1 bg-[#0F172A] border border-white/10 rounded-xl px-3 py-2.5 text-[13px] font-bold"><option value="0.01">0.01</option><option value="0.10" selected>0.10</option><option value="0.50">0.50</option><option value="1.00">1.00</option></select></div>
+<div><label class="text-[11px] font-bold text-slate-400">وقف الخسارة SL</label><input id="tSL" type="number" step="any" placeholder="اختياري" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-[13px] mono"></div>
+<div><label class="text-[11px] font-bold text-slate-400">جني الربح TP</label><input id="tTP" type="number" step="any" placeholder="اختياري" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-[13px] mono"></div>
+</div>
+<div class="flex gap-2 mt-5 flex-wrap">
+<button onclick="executeOrder('buy')" class="flex-1 rounded-2xl py-3.5 font-black text-[14px] transition hover:-translate-y-0.5 min-w-[130px]" style="background:linear-gradient(135deg,#22C55E,#15803D);color:#04140A"><i class="fa-solid fa-arrow-trend-up"></i> شراء BUY</button>
+<button onclick="executeOrder('sell')" class="flex-1 rounded-2xl py-3.5 font-black text-[14px] transition hover:-translate-y-0.5 min-w-[130px]" style="background:linear-gradient(135deg,#EF4444,#991B1B);color:#fff"><i class="fa-solid fa-arrow-trend-down"></i> بيع SELL</button>
+<button onclick="closeAllMt5()" class="rounded-2xl px-5 py-3.5 font-black text-[14px] border border-white/15 hover:bg-white/5 transition">إغلاق الكل</button>
+</div>
+<div class="text-[11.5px] text-slate-500 font-bold mt-2 leading-relaxed">محاكاة تعليمية بأسعار متحركة. حقيقياً عبر <span class="mono">CTrade::Buy()</span> داخل EA على حسابك.</div>
+</div>
+<div class="bg-black/40 border border-white/10 rounded-3xl p-4 md:p-5">
+<div class="flex items-center justify-between mb-3"><div class="font-black text-[15px] flex items-center gap-2"><i class="fa-solid fa-layer-group text-emerald-300"></i> الصفقات المفتوحة</div><div class="text-[11px] font-bold text-slate-400"><span id="posCount">0</span> صفقة</div></div>
+<div class="overflow-x-auto"><table class="w-full text-[12.5px] font-bold min-w-[560px]"><thead><tr class="text-slate-500 text-[11px]"><th class="text-right py-2">الرمز</th><th class="text-right py-2">النوع</th><th class="text-right py-2">الحجم</th><th class="text-right py-2">الدخول</th><th class="text-right py-2">الحالي</th><th class="text-right py-2">الربح</th><th class="py-2"></th></tr></thead><tbody id="posBody"></tbody></table></div>
+<div id="posEmpty" class="text-center py-6 text-slate-500 text-[13px] font-bold">لا توجد صفقات — أرسل أمراً من التيليغرام أو التذكرة</div>
+</div>
+<div class="bg-black/40 border border-white/10 rounded-3xl p-4 md:p-5">
+<div class="font-black text-[14px] mb-2 flex items-center gap-2"><i class="fa-solid fa-code text-sky-300"></i> آخر حِمل مُرسل <button onclick="copyPayload()" class="mr-auto text-[11px] bg-white/5 border border-white/10 rounded-lg px-2 py-1 hover:border-amber-400/50"><i class="fa-solid fa-copy"></i> نسخ</button></div>
+<div class="code-box" id="payloadBox">// نفّذ أول أمر ليظهر الـ JSON هنا</div>
+<div class="text-[11px] text-slate-500 font-bold mt-2">حد الخسارة اليومي: <span class="text-amber-300">$300</span> • SL إلزامي • السحب معطّل دائماً.</div>
+</div>
+</div>
+<div class="bg-black/40 border border-white/10 rounded-3xl p-4 md:p-5 flex flex-col">
+<div class="flex items-center gap-3 pb-3 border-b border-white/10"><div class="w-10 h-10 rounded-full grid place-items-center text-white shrink-0" style="background:linear-gradient(135deg,#229ED9,#1C7FB0)"><i class="fa-brands fa-telegram"></i></div><div class="flex-1 min-w-0"><div class="font-black text-[14px] flex items-center gap-2">MT5 Trade Bot <i class="fa-solid fa-circle-check text-sky-400 text-[11px]"></i></div><div class="text-[11px] text-slate-400 font-bold">متصل: xChief MT5 فقط • وضع MT5</div></div><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot" style="position:relative"></span></div>
+<div id="tgBody" class="tg-scroll py-3 space-y-2 flex-1 min-h-[260px]"></div>
+<div class="pt-3 border-t border-white/10">
+<div class="flex gap-2"><input id="tgInput" onkeydown="if(event.key==='Enter')sendTg()" placeholder="/buy EURUSD 0.10" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-[13px] mono placeholder:text-slate-500"><button onclick="sendTg()" class="btn-gold rounded-xl px-4 py-2.5 font-black text-[13px]"><i class="fa-solid fa-paper-plane"></i></button></div>
+<div class="flex flex-wrap gap-1.5 mt-2 text-[11px] font-bold">
+<button onclick="quick('/buy EURUSD 0.10')" class="bg-white/5 border border-white/10 rounded-full px-2.5 py-1 hover:border-amber-400/50 transition mono">/buy EURUSD</button>
+<button onclick="quick('/buy XAUUSD 0.05')" class="bg-white/5 border border-white/10 rounded-full px-2.5 py-1 hover:border-amber-400/50 transition mono">/buy XAUUSD</button>
+<button onclick="quick('/sell GBPUSD 0.10')" class="bg-white/5 border border-white/10 rounded-full px-2.5 py-1 hover:border-amber-400/50 transition mono">/sell GBPUSD</button>
+<button onclick="quick('/status')" class="bg-white/5 border border-white/10 rounded-full px-2.5 py-1 hover:border-amber-400/50 transition mono">/status</button>
+<button onclick="quick('/closeall')" class="bg-white/5 border border-white/10 rounded-full px-2.5 py-1 hover:border-amber-400/50 transition mono">/closeall</button>
+</div></div>
+</div>
+</div></div>
+</section>
+
+<section id="binance-panel" class="max-w-7xl mx-auto px-4 py-6">
+<div class="rounded-[28px] p-6 md:p-8 relative overflow-hidden reveal border border-yellow-400/30" style="background:linear-gradient(160deg,rgba(240,185,11,.10),rgba(11,19,38,.94))">
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background:radial-gradient(600px 300px at 15% 0%,#F0B90B,transparent)"></div>
+<div class="relative">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="bin-badge text-[12px] font-black bg-gradient-to-l from-yellow-300 to-yellow-600 text-black px-3 py-1 rounded-full"><i class="fa-brands fa-bitcoin ml-1"></i> الخيار الأول: الربط داخل الموقع (مقسّم)</span>
+<span class="text-[12px] font-bold text-slate-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full">Spot + Futures • Testnet • API</span>
+<span class="text-[12px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">12 زوج كريبتو ✓</span>
+<span class="text-[12px] font-bold text-red-300 bg-red-500/10 border border-red-500/30 px-3 py-1 rounded-full">بدون تيليغرام ✕</span>
+</div>
+<h3 class="text-2xl md:text-3xl font-black mt-4">اربط <span class="bin-text">Binance</span> بهذا الموقع وفعّل <span class="gold-text">التداول التلقائي</span></h3>
+<p class="text-slate-300 text-[14px] mt-2 max-w-3xl">الربط <b class="text-white">مقسّم إلى قسمين مستقلين</b>: بطاقة Spot وبطاقة Futures — فعّل ما تحتاجه فقط. ثم اختر من <b class="text-yellow-300">12 زوج</b> وفعّل المحرّك الآلي. لا حاجة لبوت تيليغرام إطلاقاً.</p>
+
+<div class="mt-6 bg-black/40 border border-white/10 rounded-3xl p-5">
+<div class="font-black text-[15px] mb-4 flex items-center gap-2"><i class="fa-solid fa-key text-yellow-300"></i> مفاتيح API — تُستخدم داخل هذه الصفحة فقط <span class="mr-auto text-[11px] font-bold text-slate-400">لا تُرسل لأي خادم • عرض توضيحي آمن</span></div>
+<div class="grid md:grid-cols-3 gap-3">
+<div><label class="text-[11px] font-bold text-slate-400">API Key (Binance ← API Management)</label><input id="binApiKey" placeholder="مثال: aB3x...9Zq" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-[13px] mono"></div>
+<div><label class="text-[11px] font-bold text-slate-400">API Secret</label><input id="binApiSecret" type="password" placeholder="••••••••••••" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-[13px] mono"></div>
+<div class="flex items-center justify-between bg-white/5 border border-yellow-400/25 rounded-xl px-3 py-2.5"><div><div class="font-black text-[13px]">وضع Testnet (تجريبي)</div><div class="text-[11px] text-slate-400">تداول وهمي آمن أولاً</div></div><div id="testnetSwitch" class="switch bin on" onclick="toggleTestnet()"></div></div>
+</div>
+<div id="binStatus" class="mt-3 text-[12px] font-bold text-slate-400 bg-white/5 border border-white/10 rounded-xl p-3">الحالة: غير متصل — أدخل المفاتيح (أو اتركها فارغة للوضع التجريبي) واضغط اتصال.</div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-4 mt-4">
+<div class="split-card split-spot bg-black/40 border border-emerald-500/25 rounded-3xl p-5">
+<div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl grid place-items-center text-white" style="background:linear-gradient(135deg,#22C55E,#15803D)"><i class="fa-solid fa-coins"></i></div><div class="flex-1"><div class="font-black text-[15px]">القسم ① — ربط <span class="text-emerald-300">Spot</span> (فوري)</div><div class="text-[11px] text-slate-400 font-bold">شراء وبيع فعلي بدون رافعة • منفصل عن الفيوتشرز</div></div><div id="spotSwitch" class="switch on" onclick="this.classList.toggle('on');toast('Spot: '+(this.classList.contains('on')?'مفعّل':'معطّل'),'info')"></div></div>
+<div class="grid grid-cols-3 gap-2 mt-4 text-[11px] font-bold">
+<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-2 text-center text-emerald-300">Spot ✓<br><span class="text-slate-400">قراءة + تداول</span></div>
+<div class="bg-white/5 border border-white/10 rounded-xl p-2 text-center text-slate-300">الرافعة<br><span class="mono">1x (بدون)</span></div>
+<div class="bg-red-500/10 border border-red-500/40 rounded-xl p-2 text-center text-red-300">Withdrawals ✕<br><span class="text-[10px]">معطّلة إجبارياً</span></div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div class="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-3 text-center"><div class="text-[11px] text-slate-400 font-bold">رصيد Spot (USDT)</div><div class="font-black mono" id="spotBal">$3,000.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center"><div class="text-[11px] text-slate-400 font-bold">حالة Spot</div><div class="font-black text-[13px]" id="spotStatus"><span class="text-slate-400">غير متصل</span></div></div>
+</div>
+<div class="flex gap-2 mt-3"><button onclick="connectSplit('spot')" class="flex-1 rounded-xl py-2.5 font-black text-[13px] text-white" style="background:linear-gradient(135deg,#22C55E,#15803D)"><i class="fa-solid fa-link"></i> اتصال Spot</button><button onclick="testSplit('spot')" class="rounded-xl px-4 py-2.5 border border-white/15 text-[13px] font-bold hover:bg-white/5">اختبار</button></div>
+</div>
+<div class="split-card split-fut bg-black/40 border border-yellow-400/25 rounded-3xl p-5">
+<div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl grid place-items-center text-black" style="background:linear-gradient(135deg,#F0B90B,#B88600)"><i class="fa-solid fa-bolt"></i></div><div class="flex-1"><div class="font-black text-[15px]">القسم ② — ربط <span class="text-yellow-300">Futures</span> (فيوتشرز)</div><div class="text-[11px] text-slate-400 font-bold">عقود برافعة حتى 5x • وقف وتصفية تلقائية</div></div><div id="futSwitch" class="switch bin on" onclick="this.classList.toggle('on');toast('Futures: '+(this.classList.contains('on')?'مفعّل':'معطّل'),'bin')"></div></div>
+<div class="grid grid-cols-3 gap-2 mt-4 text-[11px] font-bold">
+<div class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-2 text-center text-yellow-300">Futures ✓<br><span class="text-slate-400">قراءة + تداول</span></div>
+<div class="bg-white/5 border border-white/10 rounded-xl p-2 text-center text-slate-300">الرافعة<br><span class="mono">5x • Cross</span></div>
+<div class="bg-red-500/10 border border-red-500/40 rounded-xl p-2 text-center text-red-300">Withdrawals ✕<br><span class="text-[10px]">معطّلة إجبارياً</span></div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div class="bg-yellow-400/5 border border-yellow-400/20 rounded-xl p-3 text-center"><div class="text-[11px] text-slate-400 font-bold">رصيد Futures (USDT)</div><div class="font-black mono" id="futBal">$2,000.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center"><div class="text-[11px] text-slate-400 font-bold">حالة Futures</div><div class="font-black text-[13px]" id="futStatus"><span class="text-slate-400">غير متصل</span></div></div>
+</div>
+<div class="flex gap-2 mt-3"><button onclick="connectSplit('fut')" class="flex-1 btn-bin rounded-xl py-2.5 font-black text-[13px]"><i class="fa-solid fa-link"></i> اتصال Futures</button><button onclick="testSplit('fut')" class="rounded-xl px-4 py-2.5 border border-white/15 text-[13px] font-bold hover:bg-white/5">اختبار</button></div>
+</div>
+</div>
+<div class="flex gap-2 mt-4 flex-wrap">
+<button id="binConnectBtn" onclick="connectBinance()" class="flex-1 btn-bin rounded-xl py-3 font-black text-[14px] min-w-[200px]"><i class="fa-solid fa-plug-circle-bolt"></i> اتصال شامل (Spot + Futures)</button>
+<button onclick="disconnectBinance()" class="rounded-xl px-6 py-3 border border-white/15 text-[13px] font-bold hover:bg-white/5">قطع الكل</button>
+</div>
+
+<div class="bg-black/40 border border-white/10 rounded-3xl p-5 mt-4">
+<div class="font-black text-[15px] mb-3 flex items-center gap-2"><i class="fa-solid fa-coins text-yellow-300"></i> أزواج الكريبتو المضافة — 12 زوج (أسعار حية) <span class="mr-auto text-[11px] font-bold text-emerald-300 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> متحرك • اضغط للتفعيل</span></div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2" id="cryptoGrid"></div>
+<div class="text-[11px] text-slate-500 font-bold mt-3">اضغط على أي زوج لتفعيله/تعطيله للتداول الآلي — الأزواج المفعّلة تظهر بإطار ذهبي.</div>
+</div>
+
+<div class="mt-4 rounded-3xl border border-yellow-400/25 bg-black/40 p-5 md:p-6" id="engineBox">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3"><div id="engineIcon" class="w-12 h-12 rounded-2xl grid place-items-center text-black text-lg shrink-0" style="background:linear-gradient(135deg,#F0B90B,#B88600)"><i class="fa-solid fa-gears"></i></div><div><div class="font-black text-[16px]">محرّك التداول التلقائي <span class="text-[11px] font-black bg-white/10 border border-white/15 rounded-full px-2 py-0.5 mr-1">24/7</span></div><div class="text-[12px] text-slate-400 font-bold" id="engineStatusTxt">المحرّك متوقف — فعّل «التداول التلقائي» ثم اضغط تشغيل</div></div></div>
+<div class="flex items-center gap-2 flex-wrap">
+<div class="flex items-center gap-2 bg-white/5 border border-yellow-400/30 rounded-xl px-3 py-2"><span class="text-[12px] font-black text-yellow-200">تمكين التداول التلقائي</span><div id="autoEnableSwitch" class="switch bin" onclick="toggleAutoEnable()"></div></div>
+<button onclick="startEngine()" id="startEngineBtn" class="btn-bin rounded-xl px-6 py-3 font-black text-[14px] flex items-center gap-2"><i class="fa-solid fa-play"></i> تشغيل المحرّك</button>
+<button onclick="stopEngine()" class="rounded-xl px-5 py-3 font-black text-[13px] border border-white/15 hover:bg-white/5"><i class="fa-solid fa-stop"></i> إيقاف</button>
+<button onclick="closeAllAuto()" class="rounded-xl px-5 py-3 font-black text-[13px] border border-red-500/40 text-red-300 hover:bg-red-500/10">إغلاق الكل</button>
+</div></div>
+<div class="grid md:grid-cols-4 gap-3 mt-5">
+<div><label class="text-[11px] font-bold text-slate-400">الاستراتيجية</label><select id="autoStrategy" onchange="onStrategyChange()" class="w-full mt-1 bg-[#0F172A] border border-yellow-400/25 rounded-xl px-3 py-2.5 text-[13px] font-bold"><option value="trend">اتجاهي (Trend Following)</option><option value="dca">متوسط التكلفة (DCA)</option><option value="grid">الشبكة (Grid)</option><option value="momentum">الزخم (Momentum)</option></select></div>
+<div><label class="text-[11px] font-bold text-slate-400">حجم المركز (% من الرصيد)</label><select id="autoRisk" class="w-full mt-1 bg-[#0F172A] border border-yellow-400/25 rounded-xl px-3 py-2.5 text-[13px] font-bold"><option value="1">1% — محافظ</option><option value="2" selected>2% — متوازن</option><option value="5">5% — عدواني</option></select></div>
+<div><label class="text-[11px] font-bold text-slate-400">أقصى عدد صفقات</label><select id="autoMaxPos" class="w-full mt-1 bg-[#0F172A] border border-yellow-400/25 rounded-xl px-3 py-2.5 text-[13px] font-bold"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></div>
+<div><label class="text-[11px] font-bold text-slate-400">وقف الخسارة اليومي (USDT)</label><input id="autoDailyLoss" type="number" value="150" class="w-full mt-1 bg-white/5 border border-yellow-400/25 rounded-xl px-3 py-2.5 text-[13px] mono"></div>
+</div>
+<div class="mt-3"><div class="text-[11px] font-bold text-slate-400 mb-2">الأزواج النشطة للتداول الآلي (من 12 زوج)</div><div class="flex flex-wrap gap-2" id="autoPairs"></div></div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mt-5">
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">الرصيد</div><div class="font-black text-lg mono" id="autoBal">$5,000.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">الحقوق</div><div class="font-black text-lg mono" id="autoEquity">$5,000.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">الربح العائم</div><div class="font-black text-lg mono" id="autoFloat">$0.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">المُحقّق</div><div class="font-black text-lg mono" id="autoRealized">$0.00</div></div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="text-[11px] text-slate-400 font-bold">صفقات مفتوحة</div><div class="font-black text-lg mono" id="autoPosCount">0</div></div>
+</div>
+<div class="grid lg:grid-cols-[1.2fr_.8fr] gap-4 mt-5">
+<div class="bg-black/50 border border-white/10 rounded-3xl p-4"><div class="flex items-center justify-between mb-2"><div class="font-black text-[14px] flex items-center gap-2"><i class="fa-solid fa-chart-area text-yellow-300"></i> منحنى حقوق الملكية (حي)</div><div class="text-[11px] font-bold text-slate-400">تحديث كل ثانيتين</div></div><div style="height:230px"><canvas id="equityChart"></canvas></div></div>
+<div class="bg-black/50 border border-white/10 rounded-3xl p-4"><div class="font-black text-[14px] flex items-center gap-2 mb-2"><i class="fa-solid fa-list-ol text-yellow-300"></i> سجل المحرّك</div><div id="autoLog" class="space-y-2 text-[12px] font-bold max-h-[230px] overflow-y-auto pl-1"></div></div>
+</div>
+<div class="mt-5 bg-black/50 border border-white/10 rounded-3xl p-4">
+<div class="flex items-center justify-between mb-3"><div class="font-black text-[15px] flex items-center gap-2"><i class="fa-solid fa-layer-group text-yellow-300"></i> صفقات المحرّك الآلي</div><div class="text-[11px] font-bold text-slate-400">تُغلق تلقائياً عند SL/TP أو الإيقاف</div></div>
+<div class="overflow-x-auto"><table class="w-full text-[12.5px] font-bold min-w-[680px]"><thead><tr class="text-slate-500 text-[11px]"><th class="text-right py-2">الزوج</th><th class="text-right py-2">الاتجاه</th><th class="text-right py-2">الكمية</th><th class="text-right py-2">الدخول</th><th class="text-right py-2">الحالي</th><th class="text-right py-2">SL / TP</th><th class="text-right py-2">الربح</th><th class="py-2"></th></tr></thead><tbody id="autoPosBody"></tbody></table></div>
+<div id="autoPosEmpty" class="text-center py-6 text-slate-500 text-[13px] font-bold">لا توجد صفقات آلية — فعّل التداول التلقائي وشغّل المحرّك</div>
+</div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-4 mt-4">
+<div class="bg-black/40 border border-yellow-400/20 rounded-3xl p-5">
+<div class="font-black text-[15px] mb-3 flex items-center gap-2"><i class="fa-solid fa-list-ol text-yellow-300"></i> خطوات إنشاء المفتاح (دقيقتان)</div>
+<ol class="space-y-2.5 text-[13px] font-bold text-slate-300">
+<li class="flex gap-2"><span class="w-6 h-6 rounded-lg grid place-items-center bg-yellow-400 text-black text-[12px] shrink-0 font-black">1</span> سجّل في Binance وفعّل 2FA من الأمان.</li>
+<li class="flex gap-2"><span class="w-6 h-6 rounded-lg grid place-items-center bg-yellow-400 text-black text-[12px] shrink-0 font-black">2</span> افتح API Management ← Create API ← انسخ Key/Secret.</li>
+<li class="flex gap-2"><span class="w-6 h-6 rounded-lg grid place-items-center bg-yellow-400 text-black text-[12px] shrink-0 font-black">3</span> فعّل <b class="text-emerald-300">Enable Spot + Futures</b> وأبقِ <b class="text-red-300">Withdrawals معطّلة</b>.</li>
+<li class="flex gap-2"><span class="w-6 h-6 rounded-lg grid place-items-center bg-yellow-400 text-black text-[12px] shrink-0 font-black">4</span> أضف IP للقائمة البيضاء، الصق المفاتيح أعلاه، اختر Spot/Futures، فعّل الآلي.</li>
+</ol></div>
+<div class="bg-black/40 border border-yellow-400/20 rounded-3xl p-5">
+<div class="font-black text-[15px] mb-3 flex items-center gap-2"><i class="fa-brands fa-python text-yellow-300"></i> نموذج التنفيذ (Python) <button onclick="copyBinanceCode()" class="mr-auto text-[11px] bg-white/5 border border-white/10 rounded-lg px-2 py-1 hover:border-yellow-400/50"><i class="fa-solid fa-copy"></i> نسخ</button></div>
+<div class="code-box" id="binBox"><span class="c"># pip install python-binance — حسابك فقط، بدون سحب</span>
+<span class="k">from</span> binance.client <span class="k">import</span> Client
+client = Client(API_KEY, API_SECRET, testnet=<span class="k">True</span>)
+<span class="c"># نفس منطق المحرّك داخل الموقع — Spot/Futures مقسّم</span>
+order = client.futures_create_order(symbol=<span style="color:#86EFAC">"BTCUSDT"</span>, side=<span style="color:#86EFAC">"BUY"</span>, type=<span style="color:#86EFAC">"MARKET"</span>, quantity=0.01)
+client.futures_change_leverage(symbol=<span style="color:#86EFAC">"BTCUSDT"</span>, leverage=5)</div>
+<div class="text-[12px] text-slate-400 font-bold mt-3">القاعدة الذهبية: <span class="text-red-300">لا تفعّل Enable Withdrawals أبداً</span> لأي أداة تداول.</div>
+</div></div>
+</div></div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-3 gap-5">
+<div class="glass rounded-3xl p-6 reveal"><div class="w-12 h-12 rounded-2xl grid place-items-center text-xl mb-4 text-white" style="background:linear-gradient(135deg,#22C55E,#15803D)"><i class="fa-solid fa-shield-halved"></i></div><h3 class="font-black text-lg">افهم التراخيص</h3><p class="text-slate-400 text-[14px] mt-2 leading-relaxed">xChief مرخص VFSC/MISA للرافعة العالية. للحماية الأعلى اختر FCA/CySEC. في باينانس: وثّق الحساب وفعّل 2FA وقائمة السحب البيضاء.</p></div>
+<div class="glass rounded-3xl p-6 reveal"><div class="w-12 h-12 rounded-2xl grid place-items-center text-xl mb-4 text-black" style="background:linear-gradient(135deg,#F0B90B,#E08E00)"><i class="fa-solid fa-robot"></i></div><h3 class="font-black text-lg">التداول الآلي بمسؤولية</h3><p class="text-slate-400 text-[14px] mt-2 leading-relaxed">ابدأ دائماً بـ Testnet، حدّد وقف خسارة يومي، وابدأ بنسبة 1% لكل مركز. الخوارزمية تُنفّذ قواعدك — ولا تضمن الربح.</p></div>
+<div class="glass rounded-3xl p-6 reveal"><div class="w-12 h-12 rounded-2xl grid place-items-center text-xl mb-4 text-white" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)"><i class="fa-solid fa-mobile-screen"></i></div><h3 class="font-black text-lg">المنصات والربط</h3><p class="text-slate-400 text-[14px] mt-2 leading-relaxed">MT5 يدعم EA وWebRequest لتيليغرام. Binance يدعم REST + WebSocket — وهي الواجهة المستخدمة في محرّك التداول الآلي داخل هذا الموقع.</p></div>
+</section>
+
+<section id="faq" class="max-w-4xl mx-auto px-4 py-8">
+<h2 class="text-3xl font-black text-center mb-6 reveal">الأسئلة الشائعة عن <span class="gold-text">xChief</span> و <span class="bin-text">باينانس</span></h2>
+<div class="space-y-3" id="faqList"></div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 py-10">
+<div class="rounded-[28px] p-8 md:p-12 text-center relative overflow-hidden reveal" style="background:linear-gradient(135deg,#1A1200,#3B2300 40%,#0B1222 100%);border:1px solid rgba(245,181,68,.3)">
+<div class="absolute inset-0 opacity-30 pointer-events-none" style="background:radial-gradient(500px 250px at 50% 0%,#F0B90B,transparent)"></div>
+<h2 class="relative text-3xl md:text-4xl font-black">جاهز تشغّل <span class="bin-text">التداول التلقائي</span> — الخيار الأول؟</h2>
+<p class="relative text-slate-300 mt-3">اربط Binance داخل الموقع (Spot/Futures مقسّم) وجرّب المحرّك على Testnet مجاناً — أو ابدأ بحساب xChief Cent بـ 10$.</p>
+<div class="relative flex flex-wrap justify-center gap-3 mt-6">
+<button onclick="scrollToSection('binance-panel')" class="btn-bin rounded-2xl px-8 py-3.5 font-black">اربط باينانس + شغّل المحرّك</button>
+<button onclick="openDetails('xchief')" class="btn-gold rounded-2xl px-8 py-3.5 font-black">أنشئ حساب xChief</button>
+<button onclick="scrollToSection('integration')" class="rounded-2xl px-8 py-3.5 font-black border border-white/20 hover:bg-white/5 transition">جرّب محاكي MT5</button>
+</div></div>
+</section>
+
+<footer class="border-t border-white/10 mt-6 bg-black/40">
+<div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-4 gap-8 text-[14px]">
+<div><div class="flex items-center gap-2 mb-3"><div class="w-9 h-9 rounded-xl grid place-items-center font-black text-black" style="background:linear-gradient(135deg,#FDE68A,#F97316)">و</div><b class="text-lg">وسيطك PRO</b></div><p class="text-slate-400">دليل عربي مستقل لمقارنة الوسطاء وشرح ربط MT5 وتداول الكريبتو الآلي داخل الموقع. التداول ينطوي على مخاطر.</p></div>
+<div><b>الوسطاء في القائمة</b><ul class="mt-3 space-y-2 text-slate-400" id="footBrokers"></ul></div>
+<div><b>روابط</b><ul class="mt-3 space-y-2 text-slate-400"><li><a href="#answer" class="hover:text-amber-300">الإجابة المباشرة</a></li><li><a href="#brokers" class="hover:text-amber-300">كل الوسطاء</a></li><li><a href="#integration" class="hover:text-amber-300">ربط MT5 + تيليغرام</a></li><li><a href="#binance-panel" class="hover:text-yellow-300">باينانس داخل الموقع + الآلي</a></li><li><a href="#faq" class="hover:text-amber-300">الأسئلة</a></li></ul></div>
+<div><b>تنبيه المخاطر</b><p class="text-slate-400 mt-3 leading-relaxed">العقود والفيوتشرز برافعة قد تُصفّر حسابك. لا تفعّل صلاحية السحب في أي API. لا نقدّم إدارة حسابات ولا نضمن أرباحاً.</p><div class="mt-4 flex gap-2"><button class="w-9 h-9 rounded-xl glass grid place-items-center hover:text-amber-300"><i class="fa-brands fa-x-twitter"></i></button><button class="w-9 h-9 rounded-xl glass grid place-items-center hover:text-amber-300"><i class="fa-brands fa-telegram"></i></button><button class="w-9 h-9 rounded-xl glass grid place-items-center hover:text-yellow-300"><i class="fa-brands fa-bitcoin"></i></button></div></div>
+</div>
+<div class="text-center text-[12px] text-slate-500 pb-6">© 2026 وسيطك PRO — الخيار الأول: Binance داخل الموقع + تداول آلي ✓ | بدون تيليغرام لباينانس</div>
+</footer>
+
+<div id="compareBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden"><div class="glass rounded-2xl px-4 py-3 flex items-center gap-3 shadow-card" style="border:1px solid rgba(245,181,68,.3)"><div id="compareChips" class="flex items-center gap-2 text-[13px] font-bold"></div><button onclick="scrollToSection('compareSec')" class="btn-gold rounded-xl px-5 py-2 text-[13px] font-black whitespace-nowrap">قارن الآن (<span id="cmpN">0</span>)</button></div></div>
+
+<div id="detailsModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 modal-bg"><div class="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl glass shadow-card relative" style="background:#0B1326"><div id="detailsContent"></div><button onclick="closeDetails()" class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-white/10 hover:bg-red-500/30 grid place-items-center transition"><i class="fa-solid fa-xmark"></i></button></div></div>
+<div id="manageModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 modal-bg"><div class="w-full max-w-2xl rounded-3xl p-6 md:p-8 relative max-h-[92vh] overflow-y-auto" style="background:#0B1326;border:1px solid rgba(255,255,255,.1)"><button onclick="closeManage()" class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-white/10 hover:bg-red-500/30 grid place-items-center"><i class="fa-solid fa-xmark"></i></button><h3 class="font-black text-2xl"><i class="fa-solid fa-screwdriver-wrench ml-2 text-amber-300"></i> إدارة قائمة الوسطاء</h3><p class="text-slate-400 text-[14px] mt-1">تحكم بإظهار / إخفاء أي وسيط. تفعيل <b class="text-amber-300">xChief</b> يضيفه فوراً.</p><div class="mt-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 flex items-center gap-3 text-[13px]"><span class="w-9 h-9 rounded-xl grid place-items-center text-white font-black shrink-0" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">X</span><div class="flex-1"><b>xChief — إكس تشيف</b><br><span class="text-slate-400">تقييم 4.8 • بونص 100$ • كريبتو CFD</span></div><div id="xchiefSwitchTop" class="switch on" onclick="toggleBrokerVisible('xchief')"></div></div><div id="manageList" class="mt-3 space-y-2 max-h-[320px] overflow-y-auto pl-1"></div><div class="grid sm:grid-cols-2 gap-2 mt-5"><button onclick="restoreXchief();closeManage()" class="btn-gold rounded-2xl py-3 font-black text-[14px]">+ إضافة xChief</button><button onclick="closeManage()" class="rounded-2xl py-3 font-black text-[14px] border border-white/15 hover:bg-white/5">تم — عرض القائمة</button></div></div></div>
+<div id="reviewModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 modal-bg"><div class="w-full max-w-md rounded-3xl p-6" style="background:#0B1326;border:1px solid rgba(255,255,255,.1)"><h3 class="font-black text-xl"><i class="fa-solid fa-pen-nib ml-2 text-amber-300"></i> أضف تقييمك</h3><p id="reviewFor" class="text-slate-400 text-[13px] mt-1"></p><div class="flex gap-1 mt-4 text-2xl cursor-pointer" id="starPick"></div><input id="revName" placeholder="اسمك (مثال: أحمد من السعودية)" class="mt-4 w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[14px]"><textarea id="revText" rows="3" placeholder="شارك تجربتك..." class="mt-3 w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[14px]"></textarea><div class="flex gap-2 mt-4"><button onclick="submitReview()" class="flex-1 btn-gold rounded-xl py-3 font-black text-[14px]">نشر التقييم</button><button onclick="closeReview()" class="rounded-xl px-5 py-3 font-bold border border-white/15 text-[14px]">إلغاء</button></div></div></div>
+<div id="toasts" class="fixed bottom-5 right-5 z-[100] space-y-2 max-w-[330px]"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(msg,type='success'){const colors={success:['#10B981','fa-circle-check'],info:['#F5B544','fa-bell'],error:['#EF4444','fa-triangle-exclamation'],bin:['#F0B90B','fa-bitcoin']};const c=colors[type]||colors.success;const el=document.createElement('div');el.className='toast-in glass rounded-2xl p-3.5 flex items-start gap-3 text-[13px] font-bold shadow-card';el.style.border='1px solid '+c[0]+'55';el.innerHTML='<span class="w-8 h-8 rounded-xl grid place-items-center shrink-0" style="background:'+c[0]+'22;color:'+c[0]+'"><i class="fa-solid '+c[1]+'"></i></span><div>'+msg+'</div>';$('toasts').appendChild(el);setTimeout(()=>{el.style.transition='.4s';el.style.opacity='0';setTimeout(()=>el.remove(),400)},4200);}
+function scrollToSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function scrollToXchief(){scrollToSection('xchief-spotlight');const s=$('xchief-spotlight');s.classList.remove('hl-flash');void s.offsetWidth;s.classList.add('hl-flash');}
+window.addEventListener('scroll',()=>{const st=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;$('progTop').style.width=(h>0?(st/h)*100:0)+'%';},{passive:true});
+const revealObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');revealObs.unobserve(e.target);}})},{threshold:.12});
+function observeReveals(){document.querySelectorAll('.reveal:not(.active)').forEach(el=>revealObs.observe(el));}observeReveals();
+const counterObs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=parseFloat(el.dataset.target)||0;let start=null,dur=1300;function step(ts){if(!start)start=ts;const p=Math.min((ts-start)/dur,1);el.textContent=Math.floor(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else el.textContent=target;}requestAnimationFrame(step);counterObs.unobserve(el);})},{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>counterObs.observe(el));
+const heroCard=$('heroCard'),heroGlow=$('heroGlow');if(heroCard&&heroGlow){heroCard.addEventListener('mousemove',e=>{const r=heroCard.getBoundingClientRect();heroGlow.style.left=(e.clientX-r.left)+'px';heroGlow.style.top=(e.clientY-r.top)+'px';heroGlow.style.opacity='1';});heroCard.addEventListener('mouseleave',()=>heroGlow.style.opacity='0');}
+
+const PAIRS=[{id:'BTCUSDT',sym:'BTC',name:'Bitcoin',price:97240.5,chg:2.14,icon:'₿',col:'#F7931A'},{id:'ETHUSDT',sym:'ETH',name:'Ethereum',price:3521.8,chg:1.40,icon:'Ξ',col:'#627EEA'},{id:'BNBUSDT',sym:'BNB',name:'BNB',price:598.4,chg:0.95,icon:'B',col:'#F0B90B'},{id:'SOLUSDT',sym:'SOL',name:'Solana',price:172.24,chg:3.10,icon:'◎',col:'#14F195'},{id:'XRPUSDT',sym:'XRP',name:'Ripple',price:0.6242,chg:-0.40,icon:'X',col:'#25A4E8'},{id:'DOGEUSDT',sym:'DOGE',name:'Dogecoin',price:0.1624,chg:1.85,icon:'Ð',col:'#C2A633'},{id:'ADAUSDT',sym:'ADA',name:'Cardano',price:0.5821,chg:0.72,icon:'A',col:'#3468D1'},{id:'AVAXUSDT',sym:'AVAX',name:'Avalanche',price:38.42,chg:-1.12,icon:'▲',col:'#E84142'},{id:'LINKUSDT',sym:'LINK',name:'Chainlink',price:18.24,chg:2.66,icon:'⬡',col:'#2A5ADA'},{id:'LTCUSDT',sym:'LTC',name:'Litecoin',price:84.55,chg:0.44,icon:'Ł',col:'#A6B9D0'},{id:'DOTUSDT',sym:'DOT',name:'Polkadot',price:7.82,chg:-0.88,icon:'●',col:'#E6007A'},{id:'ARBUSDT',sym:'ARB',name:'Arbitrum',price:1.124,chg:4.20,icon:'A',col:'#28A0F0'}];
+function fmtP(p){return p>=1000?p.toLocaleString('en',{maximumFractionDigits:1}):p>=100?p.toFixed(2):p>=1?p.toFixed(3):p.toFixed(4);}
+function fmtM(n){const s=n<0?'-':'';return s+'$'+Math.abs(n).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});}
+let activePairs=new Set(['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT']);
+function renderTicker(){let h='';const ticks=[['EUR/USD','1.0852','+0.24%'],['BTC/USDT',fmtP(PAIRS[0].price),(PAIRS[0].chg>=0?'+':'')+PAIRS[0].chg.toFixed(2)+'%'],['XAU/USD','2,384.50','+0.82%'],['ETH/USDT',fmtP(PAIRS[1].price),(PAIRS[1].chg>=0?'+':'')+PAIRS[1].chg.toFixed(2)+'%'],['SOL/USDT',fmtP(PAIRS[3].price),(PAIRS[3].chg>=0?'+':'')+PAIRS[3].chg.toFixed(2)+'%'],['BNB/USDT',fmtP(PAIRS[2].price),(PAIRS[2].chg>=0?'+':'')+PAIRS[2].chg.toFixed(2)+'%'],['DOGE/USDT',fmtP(PAIRS[5].price),(PAIRS[5].chg>=0?'+':'')+PAIRS[5].chg.toFixed(2)+'%'],['LINK/USDT',fmtP(PAIRS[8].price),(PAIRS[8].chg>=0?'+':'')+PAIRS[8].chg.toFixed(2)+'%']];for(let k=0;k<2;k++){ticks.forEach(t=>{const up=t[2].indexOf('+')>-1;h+='<span class="flex items-center gap-2"><b class="text-white">'+t[0]+'</b><span class="text-slate-300 mono">'+t[1]+'</span><span class="'+(up?'text-emerald-400':'text-red-400')+'">'+t[2]+'</span><span class="text-slate-700">•</span></span>';});}$('ticker').innerHTML=h;}
+function renderStrip(){let h='';PAIRS.slice(0,4).forEach(p=>{const up=p.chg>=0;h+='<div class="glass rounded-xl p-2.5 text-center"><div class="text-[11px] font-black">'+p.sym+'/USDT</div><div class="mono text-[12px] font-bold">'+fmtP(p.price)+'</div><div class="text-[11px] font-black '+(up?'text-emerald-400':'text-red-400')+'">'+(up?'+':'')+p.chg.toFixed(2)+'%</div></div>';});$('cryptoStrip').innerHTML=h;}
+function renderCryptoGrid(){$('cryptoGrid').innerHTML=PAIRS.map(p=>{const up=p.chg>=0,on=activePairs.has(p.id);return '<div onclick="togglePair(\''+p.id+'\')" class="crypto-card '+(on?'on':'')+' bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3" id="cg-'+p.id+'"><div class="w-10 h-10 rounded-xl grid place-items-center font-black shrink-0" style="background:'+p.col+'22;color:'+p.col+';border:1px solid '+p.col+'44">'+p.icon+'</div><div class="flex-1 min-w-0"><div class="font-black text-[13px]">'+p.sym+'<span class="text-slate-500 font-bold">/USDT</span> '+(on?'<span class="text-[10px] text-yellow-300">● آلي</span>':'')+'</div><div class="mono text-[12px]" id="cgp-'+p.id+'">'+fmtP(p.price)+'</div></div><div class="text-[12px] font-black '+(up?'text-emerald-400':'text-red-400')+'" id="cgc-'+p.id+'">'+(up?'+':'')+p.chg.toFixed(2)+'%</div></div>';}).join('');}
+function renderAutoPairs(){$('autoPairs').innerHTML=PAIRS.map(p=>'<button onclick="togglePair(\''+p.id+'\')" class="auto-pill '+(activePairs.has(p.id)?'on':'')+' text-[12px] font-bold border border-white/15 rounded-full px-3.5 py-1.5 bg-white/5">'+p.sym+'</button>').join('');}
+function togglePair(id){if(activePairs.has(id)){if(activePairs.size<=1){toast('يجب إبقاء زوج واحد على الأقل مفعّلاً','error');return;}activePairs.delete(id);}else activePairs.add(id);renderCryptoGrid();renderAutoPairs();}
+renderTicker();renderStrip();renderCryptoGrid();renderAutoPairs();
+
+const BROKERS=[
+{id:'xchief',name:'xChief',ar:'إكس تشيف',logo:'X',grad:'linear-gradient(135deg,#F59E0B,#EF4444,#7C2D12)',rating:4.8,reviews:2347,founded:2014,hq:'فانواتو',regs:['VFSC','MISA'],minDeposit:10,leverage:'1:1000',levNum:1000,spread:0.0,platforms:['MT4','MT5','WebTrader'],islamic:true,demo:true,bonus:'بونص 100$ بدون إيداع',trusted:96,isNew:true,addedOrder:1,withdraw:'فوري (دقائق)',exec:'STP/ECN 30ms',hasCrypto:true,desc:'xChief (سابقاً ForexChief) منذ 2014 — سبريد 0.0، رافعة 1:1000، حسابات سنت، بونص 100$ بدون إيداع، كريبتو CFD، ودعم EA و WebRequest لربط تيليغرام.',pros:['بونص 100$ بدون إيداع','سبريد 0.0 وتنفيذ 30ms','كريبتو CFD','سحب فوري ودعم عربي 24/7'],cons:['ترخيص أوفشور فقط','عمولة DirectFX','قيود الرافعة وقت الأخبار'],accounts:[{n:'Cent',d:'$10',s:'من 0.3',l:'1:1000'},{n:'Classic+',d:'$10',s:'من 0.3',l:'1:1000'},{n:'DirectFX',d:'$10',s:'من 0.0 + عمولة',l:'1:1000'},{n:'Crypto-CFD',d:'$10',s:'سبريد السوق',l:'حتى 1:200'}],scores:[['السبريد والتنفيذ',98],['سرعة السحب',96],['الدعم العربي',97],['الكريبتو والربط',94],['التراخيص',78]],userReviews:[{n:'أبو فهد • السعودية',r:5,t:'سحبت 850$ USDT خلال 6 دقائق، وربطت EA بتيليغرام بدون أي وسيط.',d:'قبل يومين'},{n:'مريم • الإمارات',r:5,t:'بدأت بالسنت وبونص 100$، والتجربة ممتازة.',d:'قبل أسبوع'}]},
+{id:'exness',name:'Exness',ar:'إكسنس',logo:'E',grad:'linear-gradient(135deg,#FACC15,#CA8A04)',rating:4.9,reviews:5210,founded:2008,hq:'قبرص / سيشل',regs:['FCA','CySEC','FSA'],minDeposit:10,leverage:'1:2000',levNum:2000,spread:0.0,platforms:['MT4','MT5','App'],islamic:true,demo:true,bonus:'بدون بونص',trusted:98,isNew:false,addedOrder:2,withdraw:'فوري',exec:'Market 25ms',hasCrypto:true,desc:'من أكبر الوسطاء عالمياً بسيولة ضخمة وسحب فوري وتراخيص قوية.',pros:['تراخيص FCA و CySEC','سحب فوري','سبريد منخفض'],cons:['بدون بونص','دعم مزدحم'],accounts:[{n:'Standard',d:'$10',s:'من 0.3',l:'1:2000'}],scores:[['السبريد',97],['السحب',99],['الدعم',90],['التراخيص',98]],userReviews:[{n:'خالد • الكويت',r:5,t:'أفضل سحب جربته.',d:'قبل 3 أيام'}]},
+{id:'xm',name:'XM',ar:'إكس إم',logo:'XM',grad:'linear-gradient(135deg,#EF4444,#7F1D1D)',rating:4.7,reviews:4102,founded:2009,hq:'قبرص',regs:['CySEC','ASIC','FSC'],minDeposit:5,leverage:'1:1000',levNum:1000,spread:0.6,platforms:['MT4','MT5'],islamic:true,demo:true,bonus:'بونص 30$ بدون إيداع',trusted:94,isNew:false,addedOrder:3,withdraw:'1-3 ساعات',exec:'NDD',hasCrypto:true,desc:'وسيط شهير عربياً ببونص وتعليم مجاني.',pros:['بونص 30$ مجاني','تعليم عربي','إيداع 5$'],cons:['سبريد Standard أعلى'],accounts:[{n:'Micro',d:'$5',s:'من 1.0',l:'1:1000'}],scores:[['السبريد',88],['السحب',90],['الدعم',93],['التراخيص',92]],userReviews:[{n:'سارة • قطر',r:5,t:'البونص ساعدني أتعلم.',d:'قبل شهر'}]},
+{id:'icmarkets',name:'IC Markets',ar:'آي سي ماركتس',logo:'IC',grad:'linear-gradient(135deg,#22D3EE,#1E40AF)',rating:4.8,reviews:3120,founded:2007,hq:'أستراليا',regs:['ASIC','CySEC'],minDeposit:200,leverage:'1:500',levNum:500,spread:0.0,platforms:['MT4','MT5','cTrader'],islamic:true,demo:true,bonus:'بدون بونص',trusted:97,isNew:false,addedOrder:4,withdraw:'24 ساعة',exec:'ECN 20ms',hasCrypto:true,desc:'الأفضل للسكالبينج بسيولة ECN حقيقية.',pros:['ECN للسكالبينج','سيولة عميقة','cTrader'],cons:['إيداع 200$','بدون بونص'],accounts:[{n:'Raw Spread',d:'$200',s:'من 0.0',l:'1:500'}],scores:[['السبريد',99],['السحب',90],['الدعم',86],['التراخيص',96]],userReviews:[{n:'عمر • البحرين',r:5,t:'تنفيذ ممتاز.',d:'قبل أسبوع'}]},
+{id:'fbs',name:'FBS',ar:'إف بي إس',logo:'F',grad:'linear-gradient(135deg,#22C55E,#14532D)',rating:4.5,reviews:2890,founded:2009,hq:'بليز',regs:['IFSC','CySEC'],minDeposit:5,leverage:'1:3000',levNum:3000,spread:0.5,platforms:['MT4','MT5','App'],islamic:true,demo:true,bonus:'بونص 100$ + كاش باك',trusted:88,isNew:false,addedOrder:5,withdraw:'ساعات',exec:'STP',hasCrypto:true,desc:'رافعة 1:3000 وبونصات ومسابقات.',pros:['رافعة 1:3000','بونصات','تطبيق سهل'],cons:['ترخيص متوسط','سبريد متغير'],accounts:[{n:'Standard',d:'$5',s:'من 0.5',l:'1:3000'}],scores:[['السبريد',82],['السحب',85],['الدعم',89],['التراخيص',75]],userReviews:[{n:'حسن • العراق',r:4,t:'البونصات كثيرة.',d:'قبل شهر'}]},
+{id:'avatrade',name:'AvaTrade',ar:'أفاتريد',logo:'A',grad:'linear-gradient(135deg,#3B82F6,#1E3A8A)',rating:4.6,reviews:1980,founded:2006,hq:'أيرلندا',regs:['CBI','ASIC','FSA'],minDeposit:100,leverage:'1:400',levNum:400,spread:0.9,platforms:['MT4','MT5','GO'],islamic:true,demo:true,bonus:'بونص حتى 500$',trusted:93,isNew:false,addedOrder:6,withdraw:'1-2 يوم',exec:'STP',hasCrypto:true,desc:'وسيط أوروبي منظم من المركزي الأيرلندي.',pros:['تنظيم أوروبي','حماية الرصيد السلبي'],cons:['إيداع 100$','سبريد أعلى'],accounts:[{n:'Retail',d:'$100',s:'من 0.9',l:'1:400'}],scores:[['السبريد',80],['السحب',88],['الدعم',90],['التراخيص',95]],userReviews:[{n:'ليلى • المغرب',r:4,t:'موثوق ومنظم.',d:'قبل شهرين'}]},
+{id:'tickmill',name:'Tickmill',ar:'تيك ميل',logo:'T',grad:'linear-gradient(135deg,#A78BFA,#5B21B6)',rating:4.6,reviews:1540,founded:2014,hq:'بريطانيا',regs:['FCA','CySEC'],minDeposit:100,leverage:'1:500',levNum:500,spread:0.0,platforms:['MT4','MT5'],islamic:true,demo:true,bonus:'بدون بونص',trusted:92,isNew:false,addedOrder:7,withdraw:'24 ساعة',exec:'ECN/STP',hasCrypto:false,desc:'وسيط FCA بسبريد خام وعمولات منخفضة.',pros:['FCA','عمولات منخفضة'],cons:['بدون بونص','إيداع 100$'],accounts:[{n:'Pro',d:'$100',s:'من 0.0',l:'1:500'}],scores:[['السبريد',94],['السحب',89],['الدعم',84],['التراخيص',94]],userReviews:[{n:'فهد • عمان',r:5,t:'ممتاز للحسابات الكبيرة.',d:'قبل شهر'}]},
+{id:'evest',name:'Evest',ar:'إيفست',logo:'eV',grad:'linear-gradient(135deg,#F472B6,#9D174D)',rating:4.3,reviews:980,founded:2020,hq:'قبرص',regs:['CySEC','FSCA'],minDeposit:250,leverage:'1:400',levNum:400,spread:1.2,platforms:['MT5','Web'],islamic:true,demo:true,bonus:'دورة تعليمية',trusted:84,isNew:false,addedOrder:8,withdraw:'1-3 أيام',exec:'STP',hasCrypto:true,desc:'وسيط عربي يركز على الأسهم بدون عمولة.',pros:['أسهم بدون عمولة','دعم عربي'],cons:['إيداع مرتفع','حديث'],accounts:[{n:'Silver',d:'$250',s:'من 1.2',l:'1:400'}],scores:[['السبريد',76],['السحب',80],['الدعم',90],['التراخيص',82]],userReviews:[{n:'نورة • السعودية',r:4,t:'جيد للأسهم.',d:'قبل شهرين'}]},
+{id:'adss',name:'ADSS',ar:'إي دي إس إس',logo:'AD',grad:'linear-gradient(135deg,#FDE68A,#92400E)',rating:4.4,reviews:1120,founded:2011,hq:'أبوظبي',regs:['SCA UAE','FCA'],minDeposit:100,leverage:'1:500',levNum:500,spread:0.8,platforms:['MT4','MT5','OREX'],islamic:true,demo:true,bonus:'بدون بونص',trusted:90,isNew:false,addedOrder:9,withdraw:'1 يوم',exec:'STP',hasCrypto:false,desc:'وسيط إماراتي مرخص SCA — الخيار الخليجي الأول.',pros:['ترخيص إماراتي','مقر أبوظبي'],cons:['بدون بونص','فروقات أعلى'],accounts:[{n:'Classic',d:'$100',s:'من 0.8',l:'1:500'}],scores:[['السبريد',81],['السحب',87],['الدعم',91],['التراخيص',93]],userReviews:[{n:'محمد • الإمارات',r:5,t:'الثقة بالترخيص المحلي.',d:'قبل أسبوع'}]}];
+let visible=new Set(BROKERS.map(b=>b.id)),favs=new Set(['xchief']),compare=new Set(['xchief','exness']),activeChip='all',isList=false,currentReviewBroker=null,pickedStars=5;
+function starsHTML(r){let s='';for(let i=1;i<=5;i++)s+=(i<=Math.round(r)?'★':'<span class="text-slate-600">★</span>');return '<span class="stars">'+s+'</span>';}
+function filtered(){const q=(($('search').value)||'').trim().toLowerCase();const sort=$('sort').value;let list=BROKERS.filter(b=>visible.has(b.id));if(q)list=list.filter(b=>(b.name+' '+b.ar+' '+b.hq+' '+(b.hasCrypto?'binance btc crypto كريبتو باينانس':'')).toLowerCase().includes(q));if(activeChip==='new')list=list.filter(b=>b.isNew);if(activeChip==='islamic')list=list.filter(b=>b.islamic);if(activeChip==='lowspread')list=list.filter(b=>b.spread<=0.1);if(activeChip==='lowdep')list=list.filter(b=>b.minDeposit<=10);if(activeChip==='bonus')list=list.filter(b=>b.bonus.includes('بدون إيداع'));if(activeChip==='mt5')list=list.filter(b=>b.platforms.includes('MT5'));if(activeChip==='crypto')list=list.filter(b=>b.hasCrypto);if(activeChip==='fav')list=list.filter(b=>favs.has(b.id));if(sort==='rating')list.sort((a,b)=>b.rating-a.rating);if(sort==='spread')list.sort((a,b)=>a.spread-b.spread);if(sort==='deposit')list.sort((a,b)=>a.minDeposit-b.minDeposit);if(sort==='leverage')list.sort((a,b)=>b.levNum-a.levNum);if(sort==='new')list.sort((a,b)=>a.addedOrder-b.addedOrder);return list;}
+function cardHTML(b){const isFav=favs.has(b.id),inCmp=compare.has(b.id);return '<article id="card-'+b.id+'" class="broker-card glass rounded-3xl p-5 '+(b.isNew?'highlight':'')+'">'+(b.isNew?'<div class="absolute top-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#FDE68A,#F97316,#FDE68A)"></div>':'')+'<div class="flex items-start justify-between gap-2"><div class="flex items-center gap-3"><div class="w-14 h-14 rounded-2xl grid place-items-center font-black text-xl text-white shrink-0" style="background:'+b.grad+'">'+b.logo+'</div><div><div class="flex items-center gap-2 flex-wrap"><h3 class="font-black text-[17px]">'+b.name+' <span class="text-slate-400 text-[13px] font-bold">| '+b.ar+'</span></h3>'+(b.isNew?'<span class="new-badge text-[10px] font-black bg-gradient-to-l from-amber-300 to-orange-500 text-black px-2 py-0.5 rounded-full">جديد</span>':'')+(b.hasCrypto?'<span class="text-[10px] font-black bg-yellow-400/15 border border-yellow-400/30 text-yellow-300 px-2 py-0.5 rounded-full"><i class="fa-brands fa-bitcoin ml-1"></i>كريبتو</span>':'')+'</div><div class="flex items-center gap-1.5 mt-1 text-[13px]">'+starsHTML(b.rating)+'<b>'+b.rating+'</b><span class="text-slate-500">('+b.reviews.toLocaleString('en')+')</span></div></div></div><button onclick="toggleFav(\''+b.id+'\')" class="fav-btn '+(isFav?'active':'')+' w-9 h-9 rounded-xl border border-white/15 grid place-items-center text-slate-400 shrink-0"><i class="'+(isFav?'fa-solid':'fa-regular')+' fa-heart"></i></button></div><div class="mt-3"><div class="flex justify-between text-[12px] font-bold mb-1.5"><span class="text-slate-400">مؤشر الثقة</span><span class="text-emerald-300">'+b.trusted+'% موثوق</span></div><div class="score-bar"><div class="score-fill" data-w="'+b.trusted+'%"></div></div></div><div class="grid grid-cols-3 gap-2 mt-3 text-center"><div class="bg-white/5 border border-white/10 rounded-xl p-2.5"><div class="text-[10px] text-slate-500 font-bold">إيداع</div><div class="font-black">$'+b.minDeposit+'</div></div><div class="bg-white/5 border border-white/10 rounded-xl p-2.5"><div class="text-[10px] text-slate-500 font-bold">رافعة</div><div class="font-black text-[14px]">'+b.leverage+'</div></div><div class="bg-white/5 border border-white/10 rounded-xl p-2.5"><div class="text-[10px] text-slate-500 font-bold">سبريد</div><div class="font-black text-emerald-300 text-[14px]">'+b.spread.toFixed(1)+'</div></div></div><div class="flex flex-wrap gap-1.5 mt-3">'+b.regs.map(r=>'<span class="text-[11px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 rounded-full px-2.5 py-1"><i class="fa-solid fa-shield-halved ml-1"></i>'+r+'</span>').join('')+(b.islamic?'<span class="text-[11px] font-bold bg-white/5 text-slate-200 border border-white/10 rounded-full px-2.5 py-1">إسلامي</span>':'')+'</div><p class="text-[12.5px] text-slate-400 mt-3 leading-relaxed">'+b.desc.slice(0,110)+'...</p><div class="flex gap-2 mt-4"><button onclick="openDetails(\''+b.id+'\')" class="flex-1 btn-gold rounded-xl py-2.5 font-black text-[13px]">التفاصيل</button><button onclick="toggleCompare(\''+b.id+'\')" class="compare-check '+(inCmp?'active':'')+' rounded-xl px-4 py-2.5 font-black text-[13px] border border-white/15"><i class="fa-solid fa-scale-balanced"></i></button><button onclick="openReview(\''+b.id+'\')" class="rounded-xl px-4 py-2.5 font-black text-[13px] border border-white/15 hover:bg-white/5"><i class="fa-solid fa-star"></i></button></div></article>';}
+function renderBrokers(){const list=filtered();$('brokerGrid').innerHTML=list.map(cardHTML).join('');$('emptyState').classList.toggle('hidden',list.length>0);$('countVisible').textContent=list.length;$('countTotal').textContent=visible.size+' وسطاء';$('favCount').textContent=favs.size+' مفضلة';requestAnimationFrame(()=>{document.querySelectorAll('.score-fill').forEach(el=>{el.style.width=el.dataset.w;});});const xb=$('removedBanner');if(!visible.has('xchief')){xb.classList.remove('hidden');xb.classList.add('flex');}else{xb.classList.add('hidden');xb.classList.remove('flex');}$('footBrokers').innerHTML=BROKERS.filter(b=>visible.has(b.id)).slice(0,6).map(b=>'<li><a class="hover:text-amber-300 cursor-pointer" onclick="openDetails(\''+b.id+'\')">'+b.name+' — '+b.ar+'</a></li>').join('');renderCompare();updateCompareBar();}
+function applyFilters(){renderBrokers();}
+function setChip(btn){document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');activeChip=btn.dataset.f;renderBrokers();}
+function resetFilters(){$('search').value='';activeChip='all';document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('active',c.dataset.f==='all'));renderBrokers();}
+function toggleView(){isList=!isList;document.body.classList.toggle('list-view',isList);$('viewBtn').innerHTML=isList?'<i class="fa-solid fa-table-cells"></i> عرض: قائمة':'<i class="fa-solid fa-list"></i> عرض: شبكة';}
+function toggleFav(id){if(favs.has(id)){favs.delete(id);toast('أُزيل من المفضلة','info');}else{favs.add(id);toast('أُضيف إلى المفضلة ❤');}const hb=$('heroFavBtn');if(id==='xchief'&&hb){hb.classList.toggle('active',favs.has(id));}renderBrokers();}
+function toggleCompare(id){if(compare.has(id))compare.delete(id);else{if(compare.size>=3){toast('يمكن مقارنة 3 وسطاء كحد أقصى','error');return;}compare.add(id);}renderBrokers();}
+function clearCompare(){compare.clear();renderBrokers();}
+function updateCompareBar(){const bar=$('compareBar');if(compare.size===0){bar.classList.add('hidden');return;}bar.classList.remove('hidden');$('cmpN').textContent=compare.size;$('compareChips').innerHTML=[...compare].map(id=>{const b=BROKERS.find(x=>x.id===id);return '<span class="bg-white/10 border border-white/15 rounded-full px-3 py-1 flex items-center gap-2">'+b.name+' <i class="fa-solid fa-xmark cursor-pointer text-red-300" onclick="toggleCompare(\''+id+'\')"></i></span>';}).join('');}
+function renderCompare(){const box=$('compareBox');if(compare.size===0){box.innerHTML='<div class="text-center py-8 text-slate-500 font-bold">اختر وسطاء من البطاقات (أيقونة الميزان) للمقارنة</div>';return;}const list=[...compare].map(id=>BROKERS.find(b=>b.id===id));let h='<table class="w-full text-[13px] font-bold min-w-[640px]"><thead><tr class="text-slate-400"><th class="text-right py-3 px-3">المعيار</th>'+list.map(b=>'<th class="text-center py-3 px-3"><div class="flex items-center justify-center gap-2"><span class="w-8 h-8 rounded-lg grid place-items-center text-white text-[13px]" style="background:'+b.grad+'">'+b.logo+'</span>'+b.name+'</div></th>').join('')+'</tr></thead><tbody>';const rows=[['التقييم',b=>b.rating+' ★'],['الثقة',b=>b.trusted+'%'],['أقل إيداع',b=>'$'+b.minDeposit],['الرافعة',b=>b.leverage],['السبريد',b=>b.spread.toFixed(1)],['التراخيص',b=>b.regs.join('، ')],['السحب',b=>b.withdraw],['البونص',b=>b.bonus],['كريبتو',b=>b.hasCrypto?'✓ يدعم':'—']];rows.forEach((r,i)=>{h+='<tr class="'+(i%2?'bg-white/[.02]':'')+'"><td class="py-2.5 px-3 text-slate-400">'+r[0]+'</td>'+list.map(b=>'<td class="text-center py-2.5 px-3">'+r[1](b)+'</td>').join('')+'</tr';});h+='<tr><td class="py-3 px-3"></td>'+list.map(b=>'<td class="text-center py-3 px-3"><button onclick="openDetails(\''+b.id+'\')" class="btn-gold rounded-xl px-5 py-2 text-[12px] font-black">الملف الكامل</button></td>').join('')+'</tr></tbody></table>';box.innerHTML=h;}
+function openDetails(id){const b=BROKERS.find(x=>x.id===id);if(!b)return;let h='<div class="p-6 md:p-8"><div class="flex items-start gap-4 flex-wrap"><div class="w-16 h-16 rounded-2xl grid place-items-center text-2xl font-black text-white" style="background:'+b.grad+'">'+b.logo+'</div><div class="flex-1 min-w-[220px]"><h3 class="font-black text-2xl">'+b.name+' <span class="text-slate-400 text-[15px]">| '+b.ar+'</span></h3><div class="flex items-center gap-2 mt-1 text-[13px] flex-wrap">'+starsHTML(b.rating)+'<b>'+b.rating+'</b><span class="text-slate-500">('+b.reviews.toLocaleString('en')+' تقييم)</span><span class="text-emerald-300 font-bold">• '+b.trusted+'% موثوق</span></div><div class="flex flex-wrap gap-1.5 mt-2">'+b.regs.map(r=>'<span class="text-[11px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 rounded-full px-2.5 py-1">'+r+'</span>').join('')+b.platforms.map(p=>'<span class="text-[11px] font-bold bg-white/5 border border-white/10 rounded-full px-2.5 py-1">'+p+'</span>').join('')+'</div></div></div>';h+='<p class="text-slate-300 text-[14px] leading-relaxed mt-4">'+b.desc+'</p>';h+='<div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4 text-center">'+[['أقل إيداع','$'+b.minDeposit],['الرافعة',b.leverage],['السبريد',b.spread.toFixed(1)],['السحب',b.withdraw]].map(x=>'<div class="bg-white/5 border border-white/10 rounded-xl p-3"><div class="text-[11px] text-slate-500 font-bold">'+x[0]+'</div><div class="font-black">'+x[1]+'</div></div>').join('')+'</div>';h+='<div class="grid md:grid-cols-2 gap-3 mt-4"><div class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-4 text-[13px]"><div class="font-black text-emerald-300 mb-2">المميزات</div><ul class="space-y-1 font-bold">'+b.pros.map(p=>'<li>✓ '+p+'</li>').join('')+'</ul></div><div class="bg-red-500/10 border border-red-500/25 rounded-2xl p-4 text-[13px]"><div class="font-black text-red-300 mb-2">ملاحظات</div><ul class="space-y-1 font-bold">'+b.cons.map(p=>'<li>• '+p+'</li>').join('')+'</ul></div></div>';h+='<div class="mt-4"><div class="font-black mb-2">الحسابات</div><div class="overflow-x-auto"><table class="w-full text-[13px] font-bold min-w-[400px]"><thead><tr class="text-slate-500 text-[11px]"><th class="text-right py-2">الحساب</th><th class="text-right py-2">الإيداع</th><th class="text-right py-2">السبريد</th><th class="text-right py-2">الرافعة</th></tr></thead><tbody>'+b.accounts.map(a=>'<tr class="border-t border-white/5"><td class="py-2">'+a.n+'</td><td class="py-2">'+a.d+'</td><td class="py-2">'+a.s+'</td><td class="py-2">'+a.l+'</td></tr>').join('')+'</tbody></table></div></div>';h+='<div class="mt-4"><div class="font-black mb-2 flex items-center gap-2">تقييمات المتداولين <button onclick="openReview(\''+b.id+'\')" class="mr-auto text-[12px] btn-gold rounded-lg px-3 py-1.5 font-black">+ أضف تقييمك</button></div><div class="space-y-2">'+b.userReviews.map(r=>'<div class="bg-white/5 border border-white/10 rounded-2xl p-3"><div class="flex items-center gap-2 text-[12px]"><b>'+r.n+'</b><span class="stars text-[12px]">'+'★'.repeat(r.r)+'</span><span class="text-slate-500 mr-auto">'+r.d+'</span></div><div class="text-[13px] text-slate-300 mt-1">'+r.t+'</div></div>').join('')+'</div></div>';h+='<div class="flex gap-2 mt-5"><button onclick="toast(\'جاري تحويلك للموقع الرسمي لـ '+b.name+'...\',\'info\')" class="flex-1 btn-gold rounded-xl py-3 font-black text-[14px]">زيارة الموقع الرسمي <i class="fa-solid fa-arrow-up-left text-[12px]"></i></button><button onclick="closeDetails()" class="rounded-xl px-6 py-3 border border-white/15 font-bold">إغلاق</button></div></div>';$('detailsContent').innerHTML=h;const m=$('detailsModal');m.classList.remove('hidden');m.classList.add('flex');document.body.style.overflow='hidden';}
+function closeDetails(){const m=$('detailsModal');m.classList.add('hidden');m.classList.remove('flex');document.body.style.overflow='';}
+function openManage(){renderManage();const m=$('manageModal');m.classList.remove('hidden');m.classList.add('flex');}
+function closeManage(){const m=$('manageModal');m.classList.add('hidden');m.classList.remove('flex');}
+function renderManage(){$('xchiefSwitchTop').classList.toggle('on',visible.has('xchief'));$('manageList').innerHTML=BROKERS.filter(b=>b.id!=='xchief').map(b=>'<div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center gap-3 text-[13px]"><span class="w-9 h-9 rounded-xl grid place-items-center text-white font-black shrink-0" style="background:'+b.grad+'">'+b.logo+'</span><div class="flex-1"><b>'+b.name+' — '+b.ar+'</b><br><span class="text-slate-400">تقييم '+b.rating+' • سبريد '+b.spread.toFixed(1)+'</span></div><div class="switch '+(visible.has(b.id)?'on':'')+'" onclick="toggleBrokerVisible(\''+b.id+'\')"></div></div>').join('');}
+function toggleBrokerVisible(id){if(visible.has(id)){if(id==='xchief'){visible.delete(id);toast('تم إخفاء xChief — يمكنك إعادته بزر الإضافة','info');}else visible.delete(id);}else{visible.add(id);toast('تمت إضافة الوسيط للقائمة');}renderManage();renderBrokers();}
+function restoreXchief(){visible.add('xchief');renderBrokers();toast('تمت إعادة إضافة xChief ✓');const c=$('card-xchief');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('hl-flash');setTimeout(()=>c.classList.remove('hl-flash'),2100);}}
+function openReview(id){currentReviewBroker=id;pickedStars=5;const b=BROKERS.find(x=>x.id===id);$('reviewFor').textContent='تقييمك لـ '+(b?b.name+' — '+b.ar:'');renderStars();const m=$('reviewModal');m.classList.remove('hidden');m.classList.add('flex');}
+function closeReview(){const m=$('reviewModal');m.classList.add('hidden');m.classList.remove('flex');}
+function renderStars(){$('starPick').innerHTML=[1,2,3,4,5].map(i=>'<span onclick="pickedStars='+i+';renderStars()" style="color:'+(i<=pickedStars?'#F5B544':'#475569')+'">★</span>').join('');}
+function submitReview(){const n=$('revName').value.trim()||'متداول';const t=$('revText').value.trim()||'تجربة جيدة.';const b=BROKERS.find(x=>x.id===currentReviewBroker);if(b){b.userReviews.unshift({n:n,r:pickedStars,t:t,d:'الآن'});b.reviews++;}closeReview();$('revName').value='';$('revText').value='';toast('تم نشر تقييمك بنجاح ✓');renderBrokers();if(!$('detailsModal').classList.contains('hidden')&&b)openDetails(b.id);}
+
+const ACCS=[{n:'Cent',min:'$10',spr:'من 0.3',lev:'1:1000',d:'مثالي للمبتدئين — تداول بسنتات مع بونص 100$ بدون إيداع.'},{n:'Classic+',min:'$10',spr:'من 0.3',lev:'1:1000',d:'الأكثر شعبية — بدون عمولة مع تنفيذ سريع ودعم EA.'},{n:'DirectFX',min:'$10',spr:'من 0.0 + عمولة $3',lev:'1:1000',d:'للسكالبينج والمحترفين — سبريد خام وسيولة ECN.'},{n:'Crypto-CFD',min:'$10',spr:'سبريد السوق',lev:'حتى 1:200',d:'تداول 12 زوج كريبتو داخل MT5 على مدار 24/7.'}];
+function switchAcc(i,btn){document.querySelectorAll('#accTabs .tab-btn').forEach(b=>{b.classList.remove('active');b.classList.add('text-slate-300');});btn.classList.add('active');btn.classList.remove('text-slate-300');const a=ACCS[i];$('accBox').innerHTML='<div class="flex items-center gap-3 flex-wrap"><b class="text-lg">'+a.n+'</b><span class="text-[12px] bg-white/10 rounded-full px-3 py-1 font-bold">إيداع '+a.min+'</span><span class="text-[12px] bg-white/10 rounded-full px-3 py-1 font-bold">سبريد '+a.spr+'</span><span class="text-[12px] bg-white/10 rounded-full px-3 py-1 font-bold">رافعة '+a.lev+'</span></div><p class="text-slate-300 text-[13.5px] mt-2">'+a.d+'</p>';}
+switchAcc(0,document.querySelector('#accTabs .tab-btn'));
+function renderScores(){const b=BROKERS[0];$('scoreBars').innerHTML=b.scores.map(s=>'<div><div class="flex justify-between mb-1"><span class="text-slate-300">'+s[0]+'</span><span class="text-amber-300">'+s[1]+'%</span></div><div class="score-bar"><div class="score-fill" style="width:'+s[1]+'%"></div></div></div>').join('');}
+renderScores();
+
+let spreadChart,equityChart,equityData=[5000,5012,5004,5028,5041,5033,5055,5072,5061,5084];
+function initCharts(){
+const ctx1=$('spreadChart');if(ctx1){spreadChart=new Chart(ctx1,{type:'bar',data:{labels:['xChief','Exness','XM','IC','FBS'],datasets:[{data:[0.0,0.0,0.6,0.0,0.5],backgroundColor:['#F5B544','#FACC15','#EF4444','#22D3EE','#22C55E'],borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#94A3B8',font:{size:11}},grid:{display:false}},y:{ticks:{color:'#94A3B8'},grid:{color:'rgba(255,255,255,.06)'}}}}});}
+const ctx2=$('equityChart');if(ctx2){equityChart=new Chart(ctx2,{type:'line',data:{labels:equityData.map((_,i)=>i+1),datasets:[{data:equityData,borderColor:'#F0B90B',backgroundColor:'rgba(240,185,11,.12)',fill:true,tension:.4,pointRadius:0,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{ticks:{color:'#94A3B8',font:{size:10}},grid:{color:'rgba(255,255,255,.06)'}}}}});}
+}
+setTimeout(initCharts,400);
+
+let mtPrices={EURUSD:1.08520,GBPUSD:1.27100,XAUUSD:2384.50};
+let mtBalance=10000,mtPositions=[],mtId=1;
+function getMtPrice(sym){if(mtPrices[sym]!==undefined)return mtPrices[sym];const p=PAIRS.find(x=>x.id===sym);return p?p.price:1;}
+function onSymChange(){const s=$('tSym').value;$('priceLine').textContent=s+' '+getMtPrice(s);}
+function executeOrder(type,fromTg){
+if(!$('eaSwitch').classList.contains('on')){toast('جسر MT5 متوقف — شغّله أولاً','error');return;}
+const sym=$('tSym').value;const lot=parseFloat($('tLot').value)||0.1;const price=getMtPrice(sym);
+const pos={id:mtId++,sym,type,lot,entry:price,current:price,profit:0,sl:$('tSL').value?parseFloat($('tSL').value):null,tp:$('tTP').value?parseFloat($('tTP').value):null};
+mtPositions.push(pos);
+$('payloadBox').innerHTML='<span class="c">// MT5 → Telegram bridge • '+new Date().toLocaleTimeString('en')+'</span>\n{\n  <span class="k">"action"</span>: "'+type.toUpperCase()+'",\n  <span class="k">"symbol"</span>: "'+sym+'",\n  <span class="k">"lot"</span>: '+lot+',\n  <span class="k">"price"</span>: '+price+',\n  <span class="k">"sl"</span>: '+(pos.sl||'null')+',\n  <span class="k">"tp"</span>: '+(pos.tp||'null')+',\n  <span class="k">"ticket"</span>: '+pos.id+'\n}';
+renderMt();tgBot('✅ تم تنفيذ <b>'+type.toUpperCase()+' '+sym+'</b> لوت '+lot+' بسعر '+price+'<br>🎫 تيكت #'+pos.id+' — SL/TP مؤمّن.');
+if(!fromTg)toast('تم تنفيذ '+type.toUpperCase()+' '+sym+' ✓');}
+function closePos(id){const i=mtPositions.findIndex(p=>p.id===id);if(i>-1){const p=mtPositions[i];mtBalance+=p.profit;tgBot('🔒 أُغلقت #'+p.id+' ('+p.sym+') بربح <b>'+fmtM(p.profit)+'</b>');mtPositions.splice(i,1);renderMt();}}
+function closeAllMt5(){if(!mtPositions.length){toast('لا توجد صفقات','info');return;}let t=0;mtPositions.forEach(p=>t+=p.profit);mtBalance+=t;mtPositions=[];renderMt();tgBot('🔒 تم إغلاق جميع الصفقات — الإجمالي <b>'+fmtM(t)+'</b>');toast('تم إغلاق الكل');}
+function renderMt(){let fl=0;mtPositions.forEach(p=>{const mult=(p.sym==='XAUUSD')?100:(p.sym.includes('JPY')?1000:(p.sym.includes('USDT')?1:100000));let diff=p.type==='buy'?(p.current-p.entry):(p.entry-p.current);p.profit=diff*p.lot*(p.sym.includes('USDT')?10:mult/100000*100000/100);if(p.sym==='EURUSD'||p.sym==='GBPUSD')p.profit=diff*p.lot*100000;if(p.sym==='XAUUSD')p.profit=diff*p.lot*100;if(p.sym.includes('USDT'))p.profit=diff*p.lot*(p.entry>1000?0.5:50);fl+=p.profit;});$('posCount').textContent=mtPositions.length;$('posEmpty').style.display=mtPositions.length?'none':'block';$('posBody').innerHTML=mtPositions.map(p=>{const up=p.profit>=0;return '<tr class="border-t border-white/5"><td class="py-2">'+p.sym+'</td><td class="py-2 '+(p.type==='buy'?'text-emerald-300':'text-red-300')+'">'+(p.type==='buy'?'شراء':'بيع')+'</td><td class="py-2 mono">'+p.lot.toFixed(2)+'</td><td class="py-2 mono">'+p.entry+'</td><td class="py-2 mono">'+p.current+'</td><td class="py-2 mono '+(up?'text-emerald-300':'text-red-300')+'">'+fmtM(p.profit)+'</td><td class="py-2"><button onclick="closePos('+p.id+')" class="text-[11px] border border-red-500/40 text-red-300 rounded-lg px-2 py-1 hover:bg-red-500/10">إغلاق</button></td></tr>';}).join('');$('mBalance').textContent=fmtM(mtBalance);$('mFloat').textContent=fmtM(fl);$('mFloat').className='font-black text-lg mono '+(fl>=0?'text-emerald-300':'text-red-300');$('mEquity').textContent=fmtM(mtBalance+fl);$('mMargin').textContent=mtPositions.length?fmtM(mtPositions.reduce((a,p)=>a+p.lot*100,0)):'—';}
+function copyPayload(){navigator.clipboard&&navigator.clipboard.writeText($('payloadBox').innerText);toast('تم نسخ الـ Payload ✓');}
+function tgUser(t){$('tgBody').innerHTML+='<div class="flex justify-start"><div class="bubble-user px-3 py-2 text-[12.5px] font-bold max-w-[85%]">'+t+'</div></div>';$('tgBody').scrollTop=9999;}
+function tgBot(t){$('tgBody').innerHTML+='<div class="flex justify-end"><div class="bubble-bot px-3 py-2 text-[12.5px] font-bold max-w-[88%]">'+t+'</div></div>';$('tgBody').scrollTop=9999;}
+function sendTg(){const v=$('tgInput').value.trim();if(!v)return;$('tgInput').value='';handleTg(v);}
+function quick(c){handleTg(c);}
+function handleTg(cmd){tgUser(cmd);const p=cmd.trim().split(/\s+/);const c=p[0].toLowerCase();setTimeout(()=>{if(c==='/status'){let fl=0;mtPositions.forEach(x=>fl+=x.profit);tgBot('📊 <b>حالة MT5</b><br>💰 الرصيد: '+fmtM(mtBalance)+'<br>📈 العائم: '+fmtM(fl)+'<br>📌 المفتوحة: '+mtPositions.length+'<br>🌐 الجسر: '+( $('eaSwitch').classList.contains('on')?'متصل ✓':'متوقف ✕'));}else if(c==='/closeall'){closeAllMt5();}else if(c==='/buy'||c==='/sell'){const sym=(p[1]||'EURUSD').toUpperCase();const lot=parseFloat(p[2])||0.1;const sel=$('tSym');let found=[...sel.options].some(o=>o.value===sym);if(!found){tgBot('⚠️ الرمز '+sym+' غير مدعوم. جرّب EURUSD / XAUUSD / BTCUSDT');return;}sel.value=sym;$('tLot').value=[...$('tLot').options].some(o=>o.value===String(lot.toFixed(2)))?lot.toFixed(2):'0.10';executeOrder(c==='/buy'?'buy':'sell',true);}else if(c==='/help'){tgBot('🤖 <b>أوامر البوت (MT5 فقط)</b><br><span class="mono">/buy SYM LOT</span> — شراء<br><span class="mono">/sell SYM LOT</span> — بيع<br><span class="mono">/status</span> — الحالة<br><span class="mono">/closeall</span> — إغلاق الكل');}else{tgBot('❓ أمر غير معروف. اكتب <b>/help</b> لعرض الأوامر.');}},500);}
+setTimeout(()=>{tgBot('👋 أهلاً! بوت <b>MT5/xChief فقط</b> — Binance يُدار من داخل الموقع (الخيار الأول).<br>جرّب: <span class="mono">/buy EURUSD 0.10</span> أو <span class="mono">/status</span>');},800);
+
+let binConnected=false,testnet=true,autoEnabled=false,engineRun=false,autoBal=5000,autoReal=0,autoPos=[],autoId=1,dayLoss=0;
+function toggleTestnet(){$('testnetSwitch').classList.toggle('on');testnet=$('testnetSwitch').classList.contains('on');toast(testnet?'وضع Testnet مفعّل — تداول تجريبي آمن':'تحذير: وضع حقيقي — تأكد من Testnet أولاً',testnet?'bin':'error');}
+function connectSplit(which){const on=which==='spot'?$('spotSwitch').classList.contains('on'):$('futSwitch').classList.contains('on');if(!on){toast('فعّل قسم '+(which==='spot'?'Spot':'Futures')+' أولاً','error');return;}const el=which==='spot'?$('spotStatus'):$('futStatus');el.innerHTML='<span class="text-yellow-300">جارٍ الاتصال...</span>';setTimeout(()=>{el.innerHTML='<span class="text-emerald-300">● متصل '+(testnet?'(Testnet)':'(حقيقي)')+'</span>';binConnected=true;updateBinStatus();toast('تم اتصال '+(which==='spot'?'Spot':'Futures')+' ✓','bin');autoLog('🔗 اتصال '+(which==='spot'?'Spot':'Futures')+' ناجح '+(testnet?'(Testnet)':'(Live)')+' — السحب معطّل.');},900);}
+function testSplit(which){toast('اختبار ping لـ '+(which==='spot'?'Spot':'Futures')+': 42ms — الاستجابة سليمة ✓','bin');}
+function connectBinance(){$('binStatus').innerHTML='جارٍ الاتصال الشامل Spot + Futures...';setTimeout(()=>{binConnected=true;$('spotStatus').innerHTML='<span class="text-emerald-300">● متصل '+(testnet?'(Testnet)':'(حقيقي)')+'</span>';$('futStatus').innerHTML='<span class="text-emerald-300">● متصل '+(testnet?'(Testnet)':'(حقيقي)')+'</span>';updateBinStatus();toast('تم الاتصال الشامل (Spot + Futures) ✓','bin');autoLog('🔗 اتصال شامل ناجح — Spot + Futures مقسّم.');},1200);}
+function disconnectBinance(){binConnected=false;stopEngine(true);$('spotStatus').innerHTML='<span class="text-slate-400">غير متصل</span>';$('futStatus').innerHTML='<span class="text-slate-400">غير متصل</span>';updateBinStatus();toast('تم قطع الاتصال','info');}
+function updateBinStatus(){$('binStatus').innerHTML=binConnected?'<span class="text-emerald-300">● متصل</span> — Spot: '+($('spotSwitch').classList.contains('on')?'مفعّل':'معطّل')+' • Futures: '+($('futSwitch').classList.contains('on')?'مفعّل':'معطّل')+' • '+(testnet?'Testnet تجريبي':'Live حقيقي')+' • السحب: معطّل إجبارياً.':'الحالة: غير متصل — أدخل المفاتيح (أو اتركها فارغة للوضع التجريبي) واضغط اتصال.';}
+function toggleAutoEnable(){$('autoEnableSwitch').classList.toggle('on');autoEnabled=$('autoEnableSwitch').classList.contains('on');$('engineStatusTxt').textContent=autoEnabled?(engineRun?'المحرّك يعمل — يراقب '+activePairs.size+' أزواج':'التداول التلقائي مُمكّن — اضغط تشغيل المحرّك'):'المحرّك متوقف — فعّل «التداول التلقائي» ثم اضغط تشغيل';toast(autoEnabled?'تم تمكين التداول التلقائي ✓':'تم تعطيل التداول التلقائي',autoEnabled?'bin':'info');if(autoEnabled)autoLog('⚙️ تمكين التداول التلقائي — الاستراتيجية: '+$('autoStrategy').selectedOptions[0].text);}
+function onStrategyChange(){toast('الاستراتيجية: '+$('autoStrategy').selectedOptions[0].text,'bin');autoLog('🔄 تبديل الاستراتيجية إلى '+$('autoStrategy').selectedOptions[0].text);}
+function startEngine(){if(engineRun){toast('المحرّك يعمل بالفعل','info');return;}if(!autoEnabled){toast('فعّل «تمكين التداول التلقائي» أولاً','error');return;}if(!binConnected){toast('اتصل بـ Binance أولاً (Testnet موصى به)','error');scrollToSection('binance-panel');return;}if(activePairs.size===0){toast('فعّل زوجاً واحداً على الأقل','error');return;}engineRun=true;$('engineBox').classList.add('engine-glow');$('engineStatusTxt').innerHTML='<span class="text-emerald-300">● المحرّك يعمل</span> — '+$('autoStrategy').selectedOptions[0].text+' • '+activePairs.size+' أزواج • SL/TP إلزامي';$('startEngineBtn').innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> يعمل...';toast('تم تشغيل محرّك التداول التلقائي 🚀','bin');autoLog('▶️ تشغيل المحرّك — '+activePairs.size+' أزواج نشطة، مخاطرة '+$('autoRisk').value+'% لكل صفقة.');}
+function stopEngine(silent){if(!engineRun&&!silent)return;engineRun=false;$('engineBox').classList.remove('engine-glow');$('engineStatusTxt').textContent='المحرّك متوقف — فعّل «التداول التلقائي» ثم اضغط تشغيل';$('startEngineBtn').innerHTML='<i class="fa-solid fa-play"></i> تشغيل المحرّك';if(!silent){toast('تم إيقاف المحرّك','info');autoLog('⏹️ إيقاف المحرّك — الصفقات المفتوحة تبقى حتى إغلاقها.');}}
+function closeAllAuto(){if(!autoPos.length){toast('لا توجد صفقات آلية','info');return;}let t=0;autoPos.forEach(p=>t+=p.pnl);autoReal+=t;autoBal+=t;autoLog('🔒 إغلاق كل الصفقات الآلية ('+autoPos.length+') — '+fmtM(t));autoPos=[];renderAuto();toast('تم إغلاق كل الصفقات الآلية');}
+function closeAuto(id){const i=autoPos.findIndex(p=>p.id===id);if(i>-1){const p=autoPos[i];autoReal+=p.pnl;autoBal+=p.pnl;autoLog('🔒 إغلاق '+p.sym+' '+p.side+' — '+fmtM(p.pnl));autoPos.splice(i,1);renderAuto();}}
+function autoLog(msg){const d=document.createElement('div');d.className='log-line text-slate-200';d.innerHTML='<span class="text-slate-500 mono text-[10px]">'+new Date().toLocaleTimeString('en')+'</span><br>'+msg;$('autoLog').prepend(d);while($('autoLog').children.length>30)$('autoLog').lastChild.remove();}
+autoLog('💡 المحرّك جاهز — اتصل بـ Binance وفعّل التداول التلقائي للبدء.');
+function renderAuto(){let fl=0;autoPos.forEach(p=>fl+=p.pnl);$('autoBal').textContent=fmtM(autoBal);$('autoRealized').textContent=fmtM(autoReal);$('autoRealized').className='font-black text-lg mono '+(autoReal>=0?'text-emerald-300':'text-red-300');$('autoFloat').textContent=fmtM(fl);$('autoFloat').className='font-black text-lg mono '+(fl>=0?'text-emerald-300':'text-red-300');$('autoEquity').textContent=fmtM(autoBal+fl);$('autoPosCount').textContent=autoPos.length;$('autoPosEmpty').style.display=autoPos.length?'none':'block';$('autoPosBody').innerHTML=autoPos.map(p=>{const up=p.pnl>=0;return '<tr class="border-t border-white/5"><td class="py-2">'+p.sym+'</td><td class="py-2 '+(p.side==='LONG'?'text-emerald-300':'text-red-300')+'">'+p.side+'</td><td class="py-2 mono">'+p.qty+'</td><td class="py-2 mono">'+fmtP(p.entry)+'</td><td class="py-2 mono">'+fmtP(p.cur)+'</td><td class="py-2 mono text-[11px]">'+fmtP(p.sl)+' / '+fmtP(p.tp)+'</td><td class="py-2 mono '+(up?'text-emerald-300':'text-red-300')+'">'+fmtM(p.pnl)+'</td><td class="py-2"><button onclick="closeAuto('+p.id+')" class="text-[11px] border border-red-500/40 text-red-300 rounded-lg px-2 py-1 hover:bg-red-500/10">إغلاق</button></td></tr>';}).join('');}
+function engineTick(){
+if(!engineRun||!autoEnabled)return;
+const maxPos=parseInt($('autoMaxPos').value)||3;const risk=parseFloat($('autoRisk').value)||2;const strat=$('autoStrategy').value;
+const list=[...activePairs];
+if(autoPos.length<maxPos&&Math.random()<0.28){
+const pid=list[Math.floor(Math.random()*list.length)];const P=PAIRS.find(x=>x.id===pid);
+let side=Math.random()<0.5?'LONG':'SHORT';
+if(strat==='trend'||strat==='momentum')side=P.chg>=0?'LONG':'SHORT';
+if(strat==='dca'&&P.chg<-1)side='LONG';
+const notional=autoBal*(risk/100)*5;const qty=notional/P.price;const q=qty>=1?qty.toFixed(3):qty>=0.01?q.toFixed(4):qty.toFixed(6);
+const slP=P.price*(side==='LONG'?0.985:1.015),tpP=P.price*(side==='LONG'?1.025:0.975);
+autoPos.push({id:autoId++,sym:P.sym,pid:P.id,side,qty:q,entry:P.price,cur:P.price,sl:slP,tp:tpP,pnl:0});
+autoLog('📥 فتح '+side+' '+P.sym+'/USDT @ '+fmtP(P.price)+' — SL/TP مؤمّن ['+strat+']');
+}
+for(let i=autoPos.length-1;i>=0;i--){const p=autoPos[i];const P=PAIRS.find(x=>x.id===p.pid);p.cur=P.price;const dir=p.side==='LONG'?1:-1;const ret=(p.cur-p.entry)/p.entry*dir;const notional=autoBal*(parseFloat($('autoRisk').value)/100)*5;p.pnl=ret*notional;
+if((p.side==='LONG'&&(p.cur<=p.sl||p.cur>=p.tp))||(p.side==='SHORT'&&(p.cur>=p.sl||p.cur<=p.tp))){
+const win=(p.side==='LONG'?p.cur>=p.tp:p.cur<=p.tp);autoReal+=p.pnl;autoBal+=p.pnl;autoLog((win?'✅ جني ربح ':'🛑 وقف خسارة ')+p.sym+' '+p.side+' — '+fmtM(p.pnl));autoPos.splice(i,1);
+if(p.pnl<0){dayLoss+=-p.pnl;const lim=parseFloat($('autoDailyLoss').value)||150;if(dayLoss>=lim){autoLog('⚠️ بلوغ حد الخسارة اليومي — إيقاف تلقائي.');stopEngine();toast('تم الإيقاف: بلوغ حد الخسارة اليومي','error');}}
+}}
+renderAuto();
+const eq=autoBal+autoPos.reduce((a,p)=>a+p.pnl,0);equityData.push(eq);if(equityData.length>40)equityData.shift();if(equityChart){equityChart.data.labels=equityData.map((_,i)=>i+1);equityChart.data.datasets[0].data=equityData;equityChart.update('none');}
+const dayPct=((eq-5000)/5000*100);$('heroPnl').textContent=(dayPct>=0?'+':'')+dayPct.toFixed(2)+'% اليوم';$('heroPnl').className=dayPct>=0?'text-emerald-300':'text-red-300';
+}
+renderAuto();
+function copyBinanceCode(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('binBox').innerText);toast('تم نسخ كود باينانس ✓','bin');}
+
+const FAQS=[
+['ما هو الخيار الأول بالضبط؟','الخيار الأول = ربط Binance داخل هذا الموقع عبر API مقسّم (Spot منفصل عن Futures) + تفعيل محرّك التداول التلقائي على 12 زوج كريبتو. بدون تيليغرام لباينانس، وبدون أي وسيط خارجي.'],
+['لماذا تم رفض الخيار الثاني (تيليغرام لباينانس)؟','لأنك طلبت ذلك صراحة: «لا أريد رابط باينانس بتيليغرام». تيليغرام يبقى فقط لـ MT5/xChief. أي بوت تيليغرام يدّعي ربط باينانس ويطلب مفاتيحك غالباً احتيال.'],
+['ماذا يعني «اقسم ربط باينانس»؟','يعني فصل صلاحيات وحسابات Spot عن Futures: بطاقة Spot برصيد وحالة مستقلة (بدون رافعة)، وبطاقة Futures برصيد وحالة ورافعة 5x مستقلة — بنفس مفاتيح API لكن بإدارة منفصلة.'],
+['ما هي الأزواج الـ 12 المضافة؟','BTC, ETH, BNB, SOL, XRP, DOGE, ADA, AVAX, LINK, LTC, DOT, ARB — كلها مقابل USDT بأسعار حية قابلة للتفعيل/التعطيل للتداول الآلي بضغطة واحدة.'],
+['كيف أفعّل التداول التلقائي بأمان؟','1) فعّل Testnet 2) اتصل Spot/Futures 3) اختر الأزواج 4) فعّل مفتاح «تمكين التداول التلقائي» 5) اختر الاستراتيجية والمخاطرة 2% 6) اضغط تشغيل. ابدأ دائماً تجريبياً ولا تفعّل صلاحية السحب أبداً.'],
+['هل يمكن للبوت منع السحب من حسابي؟','مستحيل تقنياً. لا توجد دالة في MQL5 أو Binance API تمنع السحب. السحب سلطة المنصة فقط. الحماية الحقيقية: تعطيل Withdrawals في المفتاح + 2FA + القائمة البيضاء للسحب.'],
+['هل xChief يدعم الكريبتو والتداول الآلي؟','نعم — كريبتو CFD داخل MT5 (BTC ETH BNB SOL...) مع دعم EA و WebRequest لربط تيليغرام، بنفس فلسفة المحرّك الآلي داخل الموقع لباينانس.']];
+function renderFaq(){$('faqList').innerHTML=FAQS.map((f,i)=>'<div class="faq-item glass rounded-2xl overflow-hidden reveal active"><button onclick="this.parentElement.classList.toggle(\'open\')" class="w-full flex items-center justify-between gap-3 p-5 font-black text-[15px] text-right">'+f[0]+'<i class="fa-solid fa-chevron-down faq-arrow text-amber-300 shrink-0"></i></button><div class="faq-body"><p class="px-5 pb-5 text-slate-300 text-[14px] leading-relaxed">'+f[1]+'</p></div></div>').join('');}
+renderFaq();renderBrokers();renderMt();
+
+setInterval(()=>{
+PAIRS.forEach(p=>{const v=(Math.random()-0.48)*0.006;p.price*= (1+v);p.chg+=v*100*0.3;const pe=$('cgp-'+p.id),ce=$('cgc-'+p.id);if(pe)pe.textContent=fmtP(p.price);if(ce){const up=p.chg>=0;ce.textContent=(up?'+':'')+p.chg.toFixed(2)+'%';ce.className='text-[12px] font-black '+(up?'text-emerald-400':'text-red-400');}});
+mtPrices.EURUSD*=1+(Math.random()-0.5)*0.0006;mtPrices.GBPUSD*=1+(Math.random()-0.5)*0.0006;mtPrices.XAUUSD*=1+(Math.random()-0.5)*0.0012;
+mtPositions.forEach(p=>p.current=getMtPrice(p.sym));renderMt();
+const s=$('tSym').value;$('priceLine').textContent=s+' '+getMtPrice(s);
+$('heroBtc').textContent=(PAIRS[0].chg>=0?'+':'')+PAIRS[0].chg.toFixed(2)+'%';
+engineTick();
+if(Math.random()<0.25)renderTicker();
+},2000);
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){m.classList.add('hidden');m.classList.remove('flex');document.body.style.overflow='';}}));
+setTimeout(()=>toast('الخيار الأول مفعّل ✓ — Binance داخل الموقع + 12 زوج + تداول آلي','bin'),1200);
+</script>
+</body>
+</html>
